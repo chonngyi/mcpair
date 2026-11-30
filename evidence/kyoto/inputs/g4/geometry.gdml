@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/2001/Schemas/GDML/gdml.xsd">
+  <define>
+    <position name="Origin" x="0" y="0" z="0" unit="mm"/>
+  </define>
+  <materials>
+    <isotope name="Pb204" Z="82" N="204">
+      <atom value="203.9730436" unit="g/mole"/>
+    </isotope>
+    <isotope name="Pb206" Z="82" N="206">
+      <atom value="205.9744653" unit="g/mole"/>
+    </isotope>
+    <isotope name="Pb207" Z="82" N="207">
+      <atom value="206.9758969" unit="g/mole"/>
+    </isotope>
+    <isotope name="Pb208" Z="82" N="208">
+      <atom value="207.9766525" unit="g/mole"/>
+    </isotope>
+    <element name="NaturalLead">
+      <fraction n="0.014" ref="Pb204"/>
+      <fraction n="0.241" ref="Pb206"/>
+      <fraction n="0.221" ref="Pb207"/>
+      <fraction n="0.524" ref="Pb208"/>
+    </element>
+    <material name="Lead296K" state="solid">
+      <T value="296" unit="K"/>
+      <D value="11.34" unit="g/cm3"/>
+      <fraction n="1" ref="NaturalLead"/>
+    </material>
+    <material name="Vacuum" Z="1" state="gas">
+      <T value="2.73" unit="K"/>
+      <P value="3e-18" unit="pascal"/>
+      <D value="1e-25" unit="g/cm3"/>
+      <atom value="1.01" unit="g/mole"/>
+    </material>
+  </materials>
+  <solids>
+    <sphere name="WorldSphere" rmin="0" rmax="8000" startphi="0" deltaphi="360" starttheta="0" deltatheta="180" aunit="deg" lunit="mm"/>
+    <tube name="LeadCylinder" rmin="0" rmax="24" z="30" startphi="0" deltaphi="360" aunit="deg" lunit="mm"/>
+  </solids>
+  <structure>
+    <volume name="Target">
+      <materialref ref="Lead296K"/>
+      <solidref ref="LeadCylinder"/>
+    </volume>
+    <volume name="World">
+      <materialref ref="Vacuum"/>
+      <solidref ref="WorldSphere"/>
+      <physvol name="TargetPV">
+        <volumeref ref="Target"/>
+        <positionref ref="Origin"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="World"/>
+  </setup>
+</gdml>

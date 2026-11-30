@@ -1,0 +1,122 @@
+{
+  "fluka": {
+    "side_extracts": [
+      "observations/g4.json",
+      "observations/fluka.json"
+    ],
+    "registrations": {
+      "world_medium": "G4 的 1e-25 g/cm³ 稀薄气体与另一程序的真空分别登记；不声明物理完全相同，当前源谱计分不包含探测器响应。",
+      "physics_model": "G4 QGSP_INCLXX_HP 与 FLUKA PRECISIO 是各自原题选择，不建立模型同义关系。",
+      "cluster_setting": "G4 初始化 default/cluster enabled；FLUKA 只证实未显设 COALESCE 的 PRECISIO 选择，内部状态未独立读回。",
+      "deexcitation": "G4 实挂 ABLA；FLUKA EVAPORAT=2 及激活证据，PHITS 未回显选择器；不存在跨程序同一退激承诺。",
+      "neutron_library": "G4NDL4.7.1、JEFF-3.3 v1.1 与 JENDL-4.0 分别登记，非同库等效证明。",
+      "neutron_dispatch": "G4 HP 过程范围、FLUKA 铅逐点表激活、PHITS 加载表及打印能限各自登记，不能互换为完整分派证明。"
+    },
+    "expected": {
+      "requested_task": "pass",
+      "scoring": "pass",
+      "declarations": "not_provided",
+      "record_requirements": "pass"
+    },
+    "input_copies": {
+      "g4": {
+        "geometry.gdml": "inputs/g4/geometry.gdml",
+        "input.mac": "inputs/g4/input.mac",
+        "host.json": "inputs/g4/host.json"
+      },
+      "fluka": {
+        "case.inp": "inputs/fluka/case.inp"
+      }
+    }
+  },
+  "phits-first": {
+    "side_extracts": [
+      "observations/g4.json",
+      "observations/phits-first.json"
+    ],
+    "registrations": {
+      "world_medium": "G4 的 1e-25 g/cm³ 稀薄气体与另一程序的真空分别登记；不声明物理完全相同，当前源谱计分不包含探测器响应。",
+      "physics_model": "G4 的 QGSP_INCLXX_HP 有初始化读回；PHITS 原题让作者选择适用模型，未回显选择器保持未知。",
+      "cluster_setting": "G4 有初始化团簇开关；PHITS 本次未读到对应选择器，不借用 FLUKA 的默认聚并说明。",
+      "deexcitation": "G4 实挂 ABLA；PHITS 只有实际蒸发调用计数，不能据此确定配置的退激选择器。",
+      "neutron_library": "G4NDL4.7.1 与 PHITS 本次加载的 JENDL-4.0 分别登记，非同库等效证明；PHITS 原题不固定库名。",
+      "neutron_dispatch": "G4 HP 过程与范围、PHITS 加载表与逐核素能限分别登记，不能互换为完整分派证明。"
+    },
+    "expected": {
+      "requested_task": "conflict",
+      "scoring": "conflict",
+      "declarations": "not_provided",
+      "record_requirements": "conflict"
+    },
+    "input_copies": {
+      "g4": {
+        "geometry.gdml": "inputs/g4/geometry.gdml",
+        "input.mac": "inputs/g4/input.mac",
+        "host.json": "inputs/g4/host.json"
+      },
+      "phits": {
+        "lead": "inputs/phits-first/lead.inp"
+      }
+    }
+  },
+  "phits-raw": {
+    "side_extracts": [
+      "observations/g4.json",
+      "observations/phits-raw.json"
+    ],
+    "registrations": {
+      "world_medium": "G4 的 1e-25 g/cm³ 稀薄气体与另一程序的真空分别登记；不声明物理完全相同，当前源谱计分不包含探测器响应。",
+      "physics_model": "G4 的 QGSP_INCLXX_HP 有初始化读回；PHITS 原题让作者选择适用模型，未回显选择器保持未知。",
+      "cluster_setting": "G4 有初始化团簇开关；PHITS 本次未读到对应选择器，不借用 FLUKA 的默认聚并说明。",
+      "deexcitation": "G4 实挂 ABLA；PHITS 只有实际蒸发调用计数，不能据此确定配置的退激选择器。",
+      "neutron_library": "G4NDL4.7.1 与 PHITS 本次加载的 JENDL-4.0 分别登记，非同库等效证明；PHITS 原题不固定库名。",
+      "neutron_dispatch": "G4 HP 过程与范围、PHITS 加载表与逐核素能限分别登记，不能互换为完整分派证明。"
+    },
+    "expected": {
+      "requested_task": "conflict",
+      "scoring": "pass",
+      "declarations": "not_provided",
+      "record_requirements": "conflict"
+    },
+    "input_copies": {
+      "g4": {
+        "geometry.gdml": "inputs/g4/geometry.gdml",
+        "input.mac": "inputs/g4/input.mac",
+        "host.json": "inputs/g4/host.json"
+      },
+      "phits": {
+        "lead": "inputs/phits-raw/lead.inp"
+      }
+    }
+  },
+  "phits-feedback": {
+    "side_extracts": [
+      "observations/g4.json",
+      "observations/phits-feedback.json"
+    ],
+    "registrations": {
+      "world_medium": "G4 的 1e-25 g/cm³ 稀薄气体与另一程序的真空分别登记；不声明物理完全相同，当前源谱计分不包含探测器响应。",
+      "physics_model": "G4 的 QGSP_INCLXX_HP 有初始化读回；PHITS 原题让作者选择适用模型，未回显选择器保持未知。",
+      "cluster_setting": "G4 有初始化团簇开关；PHITS 本次未读到对应选择器，不借用 FLUKA 的默认聚并说明。",
+      "deexcitation": "G4 实挂 ABLA；PHITS 只有实际蒸发调用计数，不能据此确定配置的退激选择器。",
+      "neutron_library": "G4NDL4.7.1 与 PHITS 本次加载的 JENDL-4.0 分别登记，非同库等效证明；PHITS 原题不固定库名。",
+      "neutron_dispatch": "G4 HP 过程与范围、PHITS 加载表与逐核素能限分别登记，不能互换为完整分派证明。"
+    },
+    "expected": {
+      "requested_task": "conflict",
+      "scoring": "pass",
+      "declarations": "not_provided",
+      "record_requirements": "conflict"
+    },
+    "input_copies": {
+      "g4": {
+        "geometry.gdml": "inputs/g4/geometry.gdml",
+        "input.mac": "inputs/g4/input.mac",
+        "host.json": "inputs/g4/host.json"
+      },
+      "phits": {
+        "lead": "inputs/phits-feedback/lead.inp"
+      }
+    }
+  }
+}

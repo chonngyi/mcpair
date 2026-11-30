@@ -1,0 +1,96 @@
+{
+  "code": "phits",
+  "identity": {
+    "binary_sha256": "89148cf9874672a3490cc7f4b875931c634357ffea357a9dac31b4a1ff0db3c9",
+    "archive_sha256": "b24f709f1b5f253aeb8c9c21046e69f94942f18b1f764e785b28e2a030ee7572",
+    "input_sha256": {
+      "lead": "f1d132a1898df23c93826515a98476a558e6e96147ae22db2e6c2eebd6e1d18d",
+      "front": "0d536b8c7e75366591f033f685e974a67835cfbde4ad9fbfca183defcb11a99d",
+      "side": "5deec1ac17ea3dd09c775f513498dad863bcf6e04ade1b0ff7f4bccc1f1adcb8",
+      "back": "ca864449e2627d9dc2c4aeea0eb606bba1d5b8afa359701e9dde4f67ef94c598"
+    },
+    "job": "phits-first"
+  },
+  "supplied_sha256": {
+    "lead": "f1d132a1898df23c93826515a98476a558e6e96147ae22db2e6c2eebd6e1d18d"
+  },
+  "observations": {
+    "grid": {
+      "value": null,
+      "source": null,
+      "grade": "unobservable",
+      "issue": "conflict",
+      "detail": "lead native input diagnostic: ***** Error Message from Input File ***** | error = Unknown axis name in tally [t-cross] | ***** Error Message from Input File ***** | error = Unknown axis name in tally [t-cross]"
+    }
+  },
+  "facts": {
+    "density_g_cm3": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    },
+    "material_temperature_K": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    },
+    "composition": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "list index out of range"
+    },
+    "beam_particle": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    },
+    "beam_energy_MeV": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    },
+    "beam_position_mm": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    },
+    "beam_direction": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    },
+    "beam_sigma_mm": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": "incomplete native input echo"
+    }
+  },
+  "sample": {
+    "completed": 0,
+    "crossings": null,
+    "bins": null
+  },
+  "declarations": {
+    "polar_axis": {
+      "value": "incident beam +z",
+      "source": "lead input [T-Cross] rings.out iangform"
+    }
+  },
+  "error": "lead native input diagnostic: ***** Error Message from Input File ***** | error = Unknown axis name in tally [t-cross] | ***** Error Message from Input File ***** | error = Unknown axis name in tally [t-cross]"
+}

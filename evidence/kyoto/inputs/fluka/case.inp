@@ -1,0 +1,27 @@
+TITLE
+107 MeV protons on a natural lead cylinder
+DEFAULTS                                                              PRECISIO
+BEAM          -0.107       0.0       0.0-1.1774100-1.1774100       1.0PROTON
+BEAMPOS          0.0       0.0   -1.5001       0.0       0.0
+GEOBEGIN                                                              COMBNAME
+    0    0          8 m vacuum sphere and central lead cylinder
+SPH OUTER 0.0 0.0 0.0 1000.0
+SPH WORLD 0.0 0.0 0.0 800.0
+RCC PBCYL 0.0 0.0 -1.5 0.0 0.0 3.0 2.4
+END
+BLACK    5 +OUTER -WORLD
+VACREG   5 +WORLD -PBCYL
+TARGET   5 +PBCYL
+END
+GEOEND
+MATERIAL        82.0               11.34                              PBNAT
+ASSIGNMA    BLCKHOLE     BLACK
+ASSIGNMA      VACUUM    VACREG
+ASSIGNMA       PBNAT    TARGET
+LOW-PWXS         1.0
+LOW-MAT        PBNAT      82.0      -2.0     296.0                    LEAD
+PHYSICS          2.0                                                  EVAPORAT
+USERDUMP       100.0      77.0       0.0       1.0
+RANDOMIZ         1.0 123456789
+START           10.0
+STOP

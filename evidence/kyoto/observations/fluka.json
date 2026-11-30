@@ -1,0 +1,752 @@
+{
+  "code": "fluka",
+  "identity": {
+    "binary_sha256": "64f3467958fea0451c4852bda4139dc299c1bba9edd36699a0f363a2e0dd572e",
+    "archive_sha256": "0fb1ff432e8351bcd602cafef703aad54bd1f5325e29d6a18b86f3bc4fd38428",
+    "input_sha256": {
+      "case.inp": "3aa443cf99b4603599327b2465edea8e398104216f90e71248d8cfa93b5b7c44"
+    },
+    "job": "fluka"
+  },
+  "supplied_sha256": {
+    "case.inp": "3aa443cf99b4603599327b2465edea8e398104216f90e71248d8cfa93b5b7c44"
+  },
+  "observations": {
+    "surface": {
+      "value": {
+        "radius_mm": 24.0,
+        "z_mm": [
+          -15.0,
+          15.0
+        ]
+      },
+      "source": "case001.out interpreted regions 3 TARGET→2 VACREG, USERDUMP, crossings.f BXDRAW jtrack=8 and wtrack",
+      "grade": "effective_readback"
+    },
+    "crossing": {
+      "value": "outward neutron crossing weight",
+      "source": "case001.out interpreted regions 3 TARGET→2 VACREG, USERDUMP, crossings.f BXDRAW jtrack=8 and wtrack",
+      "grade": "effective_readback"
+    },
+    "polar_axis": {
+      "value": "incident beam +z",
+      "source": "case001.out Beam Z axis and direction cosines, fort.77 cztrck, scoring.py beam_angle(dz)",
+      "grade": "effective_readback"
+    },
+    "energy": {
+      "value": "exit kinetic energy in MeV",
+      "source": "crossings.f (etrack-am(jtrack))*1000, case001_fort.77 column 2",
+      "grade": "effective_readback"
+    },
+    "grid": {
+      "value": {
+        "rings_deg": [
+          [
+            57.5,
+            62.5
+          ],
+          [
+            87.5,
+            92.5
+          ],
+          [
+            117.5,
+            122.5
+          ]
+        ],
+        "bands_MeV": [
+          [
+            0.7,
+            2
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "azimuth": "full",
+        "bounds": "[low,high)"
+      },
+      "source": "native_review.py scoring_run → scoring.py project(exit), phase_space",
+      "grade": "effective_readback"
+    },
+    "histories": {
+      "value": "all completed incident protons, including zero-contribution histories",
+      "source": "case001.out Total number of primaries run, case001_fort.78 EEDRAW, case001_fort.77 BXDRAW",
+      "grade": "effective_readback"
+    },
+    "faces": {
+      "value": [
+        "front",
+        "side",
+        "back"
+      ],
+      "source": "T077 vacuum front/side/back; fixed host and reducer",
+      "grade": "small_probe_verified"
+    }
+  },
+  "facts": {
+    "beam_particle": {
+      "value": "proton",
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            849
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "geometry": {
+      "value": {
+        "radius_mm": 24.0,
+        "length_mm": 30.0,
+        "centre_mm": [
+          0,
+          0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            63,
+            64,
+            65,
+            78,
+            79,
+            101,
+            103,
+            105,
+            113,
+            115,
+            117,
+            688,
+            689,
+            867,
+            1185,
+            1187,
+            1238,
+            1239
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "composition": {
+      "value": {
+        "208": 0.524,
+        "206": 0.241,
+        "207": 0.221,
+        "204": 0.014
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            547,
+            548,
+            549,
+            550
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "density_g_cm3": {
+      "value": 11.34,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            1143
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "world_radius_mm": {
+      "value": 8000.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            63,
+            64,
+            78,
+            101,
+            103,
+            115,
+            688,
+            867,
+            1185,
+            1238
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "world_medium": {
+      "value": {
+        "kind": "vacuum",
+        "name": "VACUUM"
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            688,
+            1185
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_energy_MeV": {
+      "value": 107.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            849,
+            852
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_direction": {
+      "value": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            855,
+            863,
+            864,
+            865
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_position_mm": {
+      "value": [
+        0.0,
+        0.0,
+        -15.001
+      ],
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            854
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_sigma_mm": {
+      "value": [
+        4.999957438295569,
+        4.999957438295569
+      ],
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            856,
+            857
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "primary_weight": {
+      "value": 1.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            1268
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "physics_model": {
+      "value": "PRECISIO",
+      "status": "confirmed",
+      "grade": "native_echo",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            41
+          ]
+        }
+      ],
+      "detail": "Accepted DEFAULTS selection, not all effective internal model parameters."
+    },
+    "cluster_setting": {
+      "value": {
+        "defaults": "PRECISIO",
+        "explicit_coalescence_card": false
+      },
+      "status": "confirmed",
+      "grade": "native_echo",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            41
+          ]
+        }
+      ],
+      "detail": "Default choice is retained; no independent initialized coalescence-state block."
+    },
+    "deexcitation": {
+      "value": {
+        "mode": 2.0,
+        "activation": true
+      },
+      "status": "confirmed",
+      "grade": "native_echo_and_activation",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            142,
+            444,
+            445,
+            446,
+            447,
+            448
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "neutron_library": {
+      "value": {
+        "family": "JEFF-3.3",
+        "table_version": "1.1",
+        "isotopes": [
+          204,
+          206,
+          207,
+          208
+        ]
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            546,
+            547,
+            548,
+            549,
+            550
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "data_temperature_K": {
+      "value": 296,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            546,
+            552,
+            553,
+            554,
+            555
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "neutron_dispatch": {
+      "value": {
+        "kind": "pointwise",
+        "isotopes": [
+          204,
+          206,
+          207,
+          208
+        ]
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            160,
+            544,
+            547,
+            548,
+            549,
+            550
+          ]
+        }
+      ],
+      "detail": "Point-wise activation and isotope coverage; no inferred equality to HP dispatch."
+    },
+    "proton_cut_MeV": {
+      "value": 0.1,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            886
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "neutron_cut": {
+      "value": {
+        "kind": "transport_MeV",
+        "value": 1e-11
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            900
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "production_cuts": {
+      "value": {
+        "kind": "energy_MeV",
+        "Ae_total_MeV": 0.610999,
+        "Ap_MeV": 0.03333333
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            145,
+            546,
+            619,
+            646,
+            662,
+            675,
+            677,
+            678,
+            689,
+            1143,
+            1175,
+            1187,
+            1188
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "em_transport_cuts": {
+      "value": {
+        "prompt": {
+          "Ecut_total_MeV": 0.611,
+          "Pcut_MeV": 0.033333
+        },
+        "delayed": {
+          "Ecut_total_MeV": 0.611,
+          "Pcut_MeV": 0.033333
+        }
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            79,
+            117,
+            689,
+            691,
+            694,
+            1187,
+            1239
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "photonuclear": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            41
+          ]
+        }
+      ],
+      "detail": "No independent active-state value when activation is absent; a version-default inference is not silently substituted."
+    },
+    "electronuclear": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            41
+          ]
+        }
+      ],
+      "detail": "No independent active-state value when activation is absent; a version-default inference is not silently substituted."
+    },
+    "histories": {
+      "value": 10,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            1268,
+            1547
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "history_ledger": {
+      "value": true,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001_fort.78",
+          "sha256": "2416121395d2b564771a7d97bafacb47a19498eaf878260937237f11a626bf34",
+          "line_count": 10,
+          "matched_lines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "other_deexcitation_channels": {
+      "value": {
+        "deexcitation_gamma": true,
+        "high_energy_fission": true,
+        "fermi_breakup": true
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            445,
+            447,
+            448
+          ]
+        }
+      ],
+      "detail": "Printed activation only; absent branches remain unknown, with no inferred rates or competition."
+    },
+    "delta_ray_cut_MeV": {
+      "value": 0.1,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            619,
+            626
+          ]
+        }
+      ],
+      "detail": "PBNAT material 26 delta-ray production threshold, not Ae/Ap."
+    },
+    "charged_energy_loss": {
+      "value": {
+        "material": "PBNAT",
+        "material_id": 26,
+        "fluctuation_level": 1
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "case001.out",
+          "sha256": "f1a38f2dc8b14f2f5b46f41c7c4f589524cb8109013dd94fc5edc49b4905aca8",
+          "line_count": 1549,
+          "matched_lines": [
+            619,
+            628,
+            679
+          ]
+        }
+      ],
+      "detail": "PBNAT fluctuation level; no unprinted step limit inferred."
+    }
+  },
+  "sample": {
+    "completed": 10,
+    "crossings": 6,
+    "bins": {
+      "60/0.7-2": {
+        "weight": 0,
+        "denominator": 6.171111731579542
+      },
+      "60/2-20": {
+        "weight": 0,
+        "denominator": 85.4461624372552
+      },
+      "90/0.7-2": {
+        "weight": 0,
+        "denominator": 7.125786038853398
+      },
+      "90/2-20": {
+        "weight": 0,
+        "denominator": 98.66472976873935
+      },
+      "120/0.7-2": {
+        "weight": 0,
+        "denominator": 6.17111173157956
+      },
+      "120/2-20": {
+        "weight": 1.0,
+        "denominator": 85.44616243725544
+      }
+    },
+    "faces": {
+      "side": 5,
+      "front": 1
+    },
+    "crossing_histories": 2,
+    "selected": [
+      {
+        "history_index": 7,
+        "face": "side",
+        "energy_MeV": 11.35113903662155,
+        "angle_deg": 119.97948350651835,
+        "bin": [
+          120,
+          2,
+          20
+        ],
+        "weight": 1.0
+      }
+    ]
+  }
+}

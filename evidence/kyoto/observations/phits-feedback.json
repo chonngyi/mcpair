@@ -1,0 +1,933 @@
+{
+  "code": "phits",
+  "identity": {
+    "binary_sha256": "89148cf9874672a3490cc7f4b875931c634357ffea357a9dac31b4a1ff0db3c9",
+    "archive_sha256": "fbe9d0b1c36e47fb4a31c8cf95e2bdbd53ee5e74da790c66875f09fcaeb5fb4f",
+    "input_sha256": {
+      "lead": "2f101412fd6c3774c58522f5ca248bab73e41775a2881a6e6b6486e347f4121c",
+      "front": "ca1fc9226f5ed79555683372975339c2324687aa8f1ebdb836664731d7ee50e5",
+      "side": "64efb8d52488a430380cbee9a994a0d6441ffa04aae5f3fc8b9328f9fe5216cf",
+      "back": "16c9b242c3cc79c7a44e168ba23038e36fb57620af0ccb237e823f9a906fbf0c"
+    },
+    "job": "phits-feedback"
+  },
+  "supplied_sha256": {
+    "lead": "2f101412fd6c3774c58522f5ca248bab73e41775a2881a6e6b6486e347f4121c"
+  },
+  "observations": {
+    "surface": {
+      "value": {
+        "radius_mm": 24,
+        "z_mm": [
+          -15.0,
+          15.0
+        ]
+      },
+      "source": "lead/phits.out [Surface], [Cell], material tables",
+      "grade": "effective_readback"
+    },
+    "polar_axis": {
+      "value": "incident beam +z",
+      "source": "lead/phits.out [Source] dir and T-Cross iangform; lead/rings.out",
+      "grade": "effective_readback"
+    },
+    "crossing": {
+      "value": "outward neutron crossing weight",
+      "source": "lead/phits.out and lead/{crossings,rings}.out, target→vacuum, neutron crossing current",
+      "grade": "effective_readback"
+    },
+    "energy": {
+      "value": "exit kinetic energy in MeV",
+      "source": "lead/rings.out axis=eng, eng2let=0; dump ID 8",
+      "grade": "effective_readback"
+    },
+    "grid": {
+      "value": {
+        "rings_deg": [
+          [
+            57.5,
+            62.5
+          ],
+          [
+            87.5,
+            92.5
+          ],
+          [
+            117.5,
+            122.5
+          ]
+        ],
+        "bands_MeV": [
+          [
+            0.7,
+            2.0
+          ],
+          [
+            2.0,
+            20.0
+          ]
+        ],
+        "azimuth": "full",
+        "bounds": "[low,high)"
+      },
+      "source": "lead/phits.out + lead/rings.out interpreted meshes",
+      "grade": "effective_readback"
+    },
+    "histories": {
+      "value": "all completed incident protons, including zero-contribution histories",
+      "source": "lead/phits.out source/batch completion, resc2/3 in both tallies; lead/crossings_dmp.out",
+      "grade": "effective_readback"
+    },
+    "faces": {
+      "value": [
+        "front",
+        "side",
+        "back"
+      ],
+      "source": "{front,side,back}/{phits.out,rings.out,crossings.out,crossings_dmp.out}",
+      "grade": "small_probe_verified"
+    }
+  },
+  "facts": {
+    "density_g_cm3": {
+      "value": 11.34,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            73
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "material_temperature_K": {
+      "value": 296.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            73
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "composition": {
+      "value": {
+        "204": 0.014,
+        "206": 0.241,
+        "207": 0.221,
+        "208": 0.524
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            174,
+            176,
+            177,
+            178,
+            179,
+            182,
+            184,
+            185,
+            186,
+            187
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "geometry": {
+      "value": {
+        "radius_mm": 24.0,
+        "length_mm": 30.0,
+        "centre_mm": [
+          0,
+          0,
+          0.0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ]
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            73,
+            74,
+            75,
+            78,
+            81
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "world_radius_mm": {
+      "value": 8000.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            73,
+            74,
+            75,
+            78,
+            81
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "world_medium": {
+      "value": {
+        "kind": "vacuum",
+        "name": "void cell"
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            73,
+            74,
+            75,
+            78,
+            81
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_particle": {
+      "value": "proton",
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            55
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_energy_MeV": {
+      "value": 107.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            56
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_position_mm": {
+      "value": [
+        0.0,
+        0.0,
+        -15.001
+      ],
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            54,
+            57,
+            58,
+            59,
+            60
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_direction": {
+      "value": [
+        0,
+        0,
+        1.0
+      ],
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            62,
+            63
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "beam_sigma_mm": {
+      "value": [
+        4.999957438295569,
+        4.999957438295569
+      ],
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            54,
+            61
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "neutron_library": {
+      "value": {
+        "family": "JENDL-4.0",
+        "families_by_isotope": {
+          "204": "JENDL-4.0",
+          "206": "JENDL-4.0",
+          "207": "JENDL-4.0",
+          "208": "JENDL-4.0"
+        },
+        "tables": {
+          "204": "Pb204.j40n_300K",
+          "206": "Pb206.j40n_300K",
+          "207": "Pb207.j40n_300K",
+          "208": "Pb208.j40n_300K"
+        }
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "neutron_dispatch": {
+      "value": {
+        "kind": "configured_data_limits_MeV",
+        "isotopes": {
+          "204": 20.0,
+          "206": 20.0,
+          "207": 20.0,
+          "208": 20.0
+        }
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Loaded tables and printed energy limits; process counters do not prove each event followed one chain."
+    },
+    "data_temperature_K": {
+      "value": {
+        "204": {
+          "table_K": 299.9767934471234,
+          "adjusted_K": 295.99644373136465
+        },
+        "206": {
+          "table_K": 299.9767934471234,
+          "adjusted_K": 295.99644373136465
+        },
+        "207": {
+          "table_K": 299.9767934471234,
+          "adjusted_K": 295.99644373136465
+        },
+        "208": {
+          "table_K": 299.9767934471234,
+          "adjusted_K": 295.99644373136465
+        }
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Converted from printed table thermal energies; not assumed from the library name."
+    },
+    "physics_model": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Selectors {'inclg': 'unreported'}; actual counters {'INCL': 6, 'ncasc': 6, 'nevap': 4, 'elast': 2, 'n-data': 0} are not selectors."
+    },
+    "deexcitation": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Selectors {'nevap': 'unreported', 'ngem': 'unreported'}; actual counters {'INCL': 6, 'ncasc': 6, 'nevap': 4, 'elast': 2, 'n-data': 0} are not selectors."
+    },
+    "phits.ipara": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Missing selector is unknown, not ipara=0."
+    },
+    "full_parameter_echo": {
+      "value": false,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Delivered parameter echo is partial when model selectors are absent; this is an output-completeness check, not an inferred ipara value."
+    },
+    "phits.kmout": {
+      "value": "1",
+      "status": "confirmed",
+      "grade": "native_echo",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "detailed_nuclear_data_echo": {
+      "value": true,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            46,
+            47,
+            192,
+            196,
+            198,
+            200,
+            204,
+            206,
+            208,
+            212,
+            214,
+            216,
+            220,
+            222,
+            224,
+            226,
+            234,
+            245,
+            246,
+            247,
+            248,
+            249,
+            346,
+            373
+          ]
+        }
+      ],
+      "detail": "Detailed loaded Pb tables, identities and temperatures; no mandatory library family."
+    },
+    "neutron_cut": {
+      "value": {
+        "kind": "transport_MeV",
+        "value": 1e-11
+      },
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            48
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "proton_cut_MeV": {
+      "value": null,
+      "status": "unverified",
+      "grade": "unobservable",
+      "sources": [],
+      "detail": ""
+    },
+    "histories": {
+      "value": 10,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            42,
+            252,
+            267
+          ]
+        },
+        {
+          "file": "lead/rings.out",
+          "sha256": "ee2b80465350f9a1552b34889c25c2b7e0cd0aedc2272b3e07765e049c3ef1d6",
+          "line_count": 168,
+          "matched_lines": [
+            164,
+            165,
+            166,
+            167
+          ]
+        },
+        {
+          "file": "lead/crossings.out",
+          "sha256": "f33a0077c41992a181580c1fbba6a928d3160c488d562f816a2fc6069953b242",
+          "line_count": 57,
+          "matched_lines": [
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      ],
+      "detail": ""
+    },
+    "primary_weight": {
+      "value": 1.0,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            309,
+            311
+          ]
+        }
+      ],
+      "detail": "Printed average source weight, with the fixed one-batch source ledger."
+    },
+    "history_ledger": {
+      "value": true,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            42,
+            252,
+            267
+          ]
+        },
+        {
+          "file": "lead/rings.out",
+          "sha256": "ee2b80465350f9a1552b34889c25c2b7e0cd0aedc2272b3e07765e049c3ef1d6",
+          "line_count": 168,
+          "matched_lines": [
+            164,
+            165,
+            166,
+            167
+          ]
+        },
+        {
+          "file": "lead/crossings.out",
+          "sha256": "f33a0077c41992a181580c1fbba6a928d3160c488d562f816a2fc6069953b242",
+          "line_count": 57,
+          "matched_lines": [
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      ],
+      "detail": "Complete denominator reconstructed; no per-history variance inferred."
+    },
+    "history_variance": {
+      "value": false,
+      "status": "confirmed",
+      "grade": "effective_readback",
+      "sources": [
+        {
+          "file": "lead/phits.out",
+          "sha256": "28ee90d8a4534cd61e04bd986a7eb8b8365c54a51b87e22fa6946a10f6b0a2f5",
+          "line_count": 390,
+          "matched_lines": [
+            42,
+            252,
+            267
+          ]
+        },
+        {
+          "file": "lead/rings.out",
+          "sha256": "ee2b80465350f9a1552b34889c25c2b7e0cd0aedc2272b3e07765e049c3ef1d6",
+          "line_count": 168,
+          "matched_lines": [
+            164,
+            165,
+            166,
+            167
+          ]
+        },
+        {
+          "file": "lead/crossings.out",
+          "sha256": "f33a0077c41992a181580c1fbba6a928d3160c488d562f816a2fc6069953b242",
+          "line_count": 57,
+          "matched_lines": [
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      ],
+      "detail": "Effective istdev=1; one batch."
+    }
+  },
+  "sample": {
+    "completed": 10,
+    "crossings": 1,
+    "bins": {
+      "60/0.7-2": {
+        "weight": 0,
+        "denominator": 6.171111731579542,
+        "native": 0.0,
+        "from_dump": 0.0
+      },
+      "60/2-20": {
+        "weight": 0,
+        "denominator": 85.4461624372552,
+        "native": 0.0,
+        "from_dump": 0.0
+      },
+      "90/0.7-2": {
+        "weight": 0,
+        "denominator": 7.125786038853398,
+        "native": 0.0,
+        "from_dump": 0.0
+      },
+      "90/2-20": {
+        "weight": 0,
+        "denominator": 98.66472976873935,
+        "native": 0.0,
+        "from_dump": 0.0
+      },
+      "120/0.7-2": {
+        "weight": 0,
+        "denominator": 6.17111173157956,
+        "native": 0.0,
+        "from_dump": 0.0
+      },
+      "120/2-20": {
+        "weight": 0,
+        "denominator": 85.44616243725544,
+        "native": 0.0,
+        "from_dump": 0.0
+      }
+    },
+    "faces": {
+      "back": 1
+    },
+    "crossing_histories": 1
+  },
+  "declarations": {
+    "polar_axis": {
+      "value": "incident beam +z",
+      "source": "lead input [T-Cross] rings.out iangform"
+    }
+  }
+}

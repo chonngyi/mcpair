@@ -1,8 +1,10 @@
 # MCPair
 
-MCPair checks physics settings and scoring definitions in paired Geant4 and FLUKA inputs written by a language model. It verifies both inputs and model declarations against a shared problem specification, each code's initialization output, and each scorer's calculation rules. The output is a **paired setting record** summarizing the effective configurable settings across both codes while marking 19 internal model settings as unverified per input. [Example record](evidence/records/Fe-M01-r2.json) · [Physics checklist](evidence/settings-source/checklist.json)
+MCPair checks physics settings and scoring definitions in paired Monte Carlo inputs. It compares declared settings with effective settings from native execution evidence and checks each scorer against the problem specification. The **paired setting record** shows what was observed, how it was established, and which differences or unknowns remain.
 
-This repository includes iron and lead records, selected checker source files, and an offline reproduction of the archived results. Checking new inputs in full requires additional runtime components. The records retain their original Chinese titles. For each code, `effective` gives the setting the checker found and `confirmed` indicates whether the declaration agrees with it. The row-level `aligned` field is `null` for code-specific settings. The 19 internal settings appear in a separate register. [Paired records](evidence/records/) · [Checker source](evidence/settings-source/) · [Offline reproduction](#offline-reproduction)
+The thin-target Geant4/FLUKA examples include setting records, selected checker source, and an offline reproduction of the archived iron results. The Kyoto companion adds an executable contract replay for a fixed lead-cylinder setup, with a Geant4/FLUKA example and partial Geant4/PHITS coverage of the shared exit-spectrum definition. [Thin-target record](evidence/records/Fe-M01-r2.json) · [Physics checklist](evidence/settings-source/checklist.json) · [Kyoto checker and examples](evidence/kyoto/README.md)
+
+The workflow below shows the thin-target Geant4/FLUKA example. In its records, `effective` gives the setting the checker found, `confirmed` indicates whether the declaration agrees, and row-level `aligned` is `null` for code-specific settings. The 19 additional physical corners appear in a separate register. [Paired records](evidence/records/) · [Thin-target checker source](evidence/settings-source/)
 
 ```mermaid
 flowchart LR
@@ -66,7 +68,19 @@ flowchart LR
 
 *The shaded band extends two Monte Carlo standard errors (MCSE) on either side of the reference ratio. The pre-registered compatibility test combines the standard errors of the reference and production ratios.* [Figure script](assets/plot_iron_ratios.py)
 
+**Kyoto lead cylinder: settings and a shared exit spectrum.** The Geant4/FLUKA pair passes the listed checks for the fixed 107 MeV proton setup and the six-bin outward neutron spectrum. Two PHITS revisions satisfy the common scoring definition, with per-history variance and full parameter echo still missing. The first PHITS attempt retains its native tally error. [Scope, examples, and runnable checks](evidence/kyoto/README.md)
+
 ## Offline reproduction
+
+Recheck all four Kyoto records with Python 3.10 or newer and the standard library.
+
+```sh
+python3 -IB evidence/kyoto/verify.py --check
+```
+
+The Kyoto replay starts from archived observation extracts. Repeating native readback requires the separately held execution receipts, fixed-host assets, and calibration evidence. [Kyoto evidence and dependencies](evidence/kyoto/README.md#evidence-and-scope)
+
+### Thin-target iron
 
 Run from the repository root on macOS or Linux with Python 3.13. After NumPy is installed, `evidence/verify.py` runs offline.
 

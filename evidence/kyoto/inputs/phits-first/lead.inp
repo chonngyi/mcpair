@@ -1,0 +1,101 @@
+[ Title ]
+107 MeV proton on natural lead: outward neutron currents
+
+[ Parameters ]
+ icntl    = 0
+ maxcas   = 10
+ maxbch   = 1
+ istdev   = -1
+
+ file(1)  = <PHITS_INSTALL_DIR>
+ file(6)  = phits.out
+
+ jmout    = 1
+ kmout    = 1
+
+ nucdata  = 1
+ dmax(1)  = 0.0
+ dmax(2)  = 20.0
+ emin(2)  = 1.0e-11
+
+[ Source ]
+ s-type   = 13
+ proj     = proton
+ e0       = 107.0
+ x0       = 0.0
+ y0       = 0.0
+ r1       = 1.177410022515475
+ z0       = -1.5001
+ z1       = -1.5001
+ dir      = 1.0
+ dom      = 0.0
+ totfact  = 1.0
+ $ Default initial statistical weight is 1.
+ $ r1 is FWHM in cm: 2*sqrt(2*ln(2))*0.5.
+
+[ Material ]
+ mat[1]   204Pb  0.014
+          206Pb  0.241
+          207Pb  0.221
+          208Pb  0.524
+
+[ Surface ]
+ 1  rcc   0.0 0.0 -1.5   0.0 0.0 3.0   2.4
+ 2  so    800.0
+
+[ Cell ]
+ $ tmp is kT in MeV; 296 K gives 2.550730645552e-8 MeV.
+ 1   1  -11.34   -1       tmp=2.550730645552e-8
+ 2   0            1 -2
+ 3  -1               2
+
+[ T-Cross ]
+ title    = Outward neutron crossing summary and ASCII records
+ mesh     = reg
+ reg      = 1
+   r-from   r-to   area
+       1      2   81.43008158104745
+
+ part     = neutron
+ output   = a-curr
+ iangform = 3
+
+ e-type   = 1
+ ne       = 1
+   0.0  1000.0
+
+ a-type   = -1
+ na       = 1
+   0.0  180.0
+
+ unit     = 1
+ axis     = reg
+ file     = crossings.out
+
+ dump     = -11
+   1 2 3 4 5 6 7 8 9 18 19
+
+[ T-Cross ]
+ title    = Outward neutron double differential current about world +z
+ mesh     = reg
+ reg      = 1
+   r-from   r-to   area
+       1      2   81.43008158104745
+
+ part     = neutron
+ output   = a-curr
+ iangform = 3
+
+ e-type   = 1
+ ne       = 2
+   0.7  2.0  20.0
+
+ a-type   = -1
+ na       = 5
+   57.5  62.5  87.5  92.5  117.5  122.5
+
+ unit     = 5
+ axis     = ang
+ file     = rings.out
+
+[ End ]

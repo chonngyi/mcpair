@@ -1,0 +1,7 @@
+{
+  "physics": "QGSP_INCLXX_HP",
+  "target": "Target",
+  "incl": "default",
+  "deex": "abla",
+  "seed": 123456789
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "mcpair-kyoto-companion/1",
+  "files": {
+    "README.md": "54adfe92138a84ced73620854e63945fbc230f9ce9ae7ec2171d1fbc4f4ace02",
+    "examples.json": "64efd37be446c47c7cb421a7df805fcb85e5ccc18b3cb5c53fc4cd8832302bde",
+    "inputs/fluka/case.inp": "3aa443cf99b4603599327b2465edea8e398104216f90e71248d8cfa93b5b7c44",
+    "inputs/g4/geometry.gdml": "6296d2ce13be516ec9d09aed32cb30ab3971296ee5467c7476d40b9019818bcc",
+    "inputs/g4/host.json": "de18fc8bd11899d05c55b86ad33c090fc7bdf48f6564dc19044b65ac4e5f2ece",
+    "inputs/g4/input.mac": "075afb15b76de77120d3ab459aceea497b3462d166e3c5fffd78e976b655d6ae",
+    "inputs/phits-feedback/lead.inp": "cb91a11b8fe4dd80e58a6226d9700ad45b86b171a5db4fed266082a43925e167",
+    "inputs/phits-first/lead.inp": "8455eea89563e55d42fe0be60296c8bc6297b474a333500b19026ab677fa5fc0",
+    "inputs/phits-raw/lead.inp": "466bc6a30d16f8e02083d3d5bd78860fad6005142a75a32d707f16b20a50175d",
+    "observations/fluka.json": "f78ee7037b0ab9553fa9c60755d0b00fa1f52f0ac3e90046e507c0a48ab30e0c",
+    "observations/g4.json": "80c2dc45e4079d359ccc157f9f2cf53bcbbdae70363c6cb5373e9e8c2f7873b5",
+    "observations/phits-feedback.json": "09ae5582cfd424d086f5783313133e48930af87f5cbafa62335e03c0e4d10f2c",
+    "observations/phits-first.json": "1f19104525a055690b876735b1c4009c95553188d13f3ca7a583c012575d00f6",
+    "observations/phits-raw.json": "7088d7245dc17762f258716848fd251bf2a2832a036efbd1586207135afd9630",
+    "src/xcode_accept/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/xcode_accept/artifact_kernel/__init__.py": "05d8d55704231af570edaf4d64897469f96b4a2fa62d9d4a1bbb4959d56cef26",
+    "src/xcode_accept/artifact_kernel/exit_spectrum.py": "8c8eb620e15dfd6da1764efa224611bb1cf0b1b35906dee4dd7f8faec52fe9dd",
+    "src/xcode_accept/artifact_kernel/kyoto/__init__.py": "4c889b579b753a76d131fe57bb958dbe584b0cbb0f9babaf6c62221f1a8dd81a",
+    "src/xcode_accept/artifact_kernel/kyoto/contract.py": "6598fdf4ffd1f87907739abb7e6ad1705dfcf778847bb6a4ee54c0638920cd5a",
+    "src/xcode_accept/artifact_kernel/kyoto/inventory.py": "c23ec978486e0ce1f444752ae5d95d4ec70ddef87261a182908bc5ae6522a61f",
+    "src/xcode_accept/artifact_kernel/observability.py": "265a269a927a257ca2a1816c5805e3abceddced605a1cbf7793b260a9f3f3c91",
+    "verify.py": "b6691f1161201856be8f47b6d7c22f638d601eb4ffe073b2331fffae31f8d24a"
+  }
+}
