@@ -1,7 +1,7 @@
 {
   "schema": "mcpair-kyoto-companion/1",
   "files": {
-    "README.md": "54adfe92138a84ced73620854e63945fbc230f9ce9ae7ec2171d1fbc4f4ace02",
+    "README.md": "0809730bf093e79cd10295a5c52779ee0897c37b1662f685a408517c703be155",
     "examples.json": "64efd37be446c47c7cb421a7df805fcb85e5ccc18b3cb5c53fc4cd8832302bde",
     "inputs/fluka/case.inp": "3aa443cf99b4603599327b2465edea8e398104216f90e71248d8cfa93b5b7c44",
     "inputs/g4/geometry.gdml": "6296d2ce13be516ec9d09aed32cb30ab3971296ee5467c7476d40b9019818bcc",

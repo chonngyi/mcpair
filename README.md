@@ -1,8 +1,8 @@
 # MCPair
 
-MCPair checks physics settings and scoring definitions in paired Monte Carlo inputs. It compares declared settings with effective settings from native execution evidence and checks each scorer against the problem specification. The **paired setting record** shows what was observed, how it was established, and which differences or unknowns remain.
+MCPair checks physics settings and scoring definitions in Monte Carlo inputs written by language models. The language model writes each code's native inputs; a checking kernel reads execution evidence against a shared specification. Its **paired setting record** identifies aligned settings, registered differences, and unresolved items before numerical results are compared.
 
-The thin-target Geant4/FLUKA examples include setting records, selected checker source, and an offline reproduction of the archived iron results. The Kyoto companion adds an executable contract replay for a fixed lead-cylinder setup, with a Geant4/FLUKA example and partial Geant4/PHITS coverage of the shared exit-spectrum definition. [Thin-target record](evidence/records/Fe-M01-r2.json) · [Physics checklist](evidence/settings-source/checklist.json) · [Kyoto checker and examples](evidence/kyoto/README.md)
+This repository provides thin-target Geant4/FLUKA setting records and iron-yield reproduction, plus Kyoto setting and exit-spectrum replays for Geant4/FLUKA and Geant4/PHITS. [Thin-target record](evidence/records/Fe-M01-r2.json) · [Physics checklist](evidence/settings-source/checklist.json) · [Kyoto contract replay and examples](evidence/kyoto/README.md)
 
 The workflow below shows the thin-target Geant4/FLUKA example. In its records, `effective` gives the setting the checker found, `confirmed` indicates whether the declaration agrees, and row-level `aligned` is `null` for code-specific settings. The 19 additional physical corners appear in a separate register. [Paired records](evidence/records/) · [Thin-target checker source](evidence/settings-source/)
 
@@ -72,11 +72,17 @@ flowchart LR
 
 ## Offline reproduction
 
-Recheck all four Kyoto records with Python 3.10 or newer and the standard library.
+### Kyoto setting and scoring records
+
+Use Python 3.10 or newer and the standard library to replay the four Kyoto records or inspect an individual case.
 
 ```sh
 python3 -IB evidence/kyoto/verify.py --check
+python3 -IB evidence/kyoto/verify.py --example fluka --json
+python3 -IB evidence/kyoto/verify.py --example phits-feedback --json
 ```
+
+`--check` returns 0 when all four archived verdicts are reproduced. Individual cases return 0 for satisfied task requirements, 1 for unmet requirements, and 2 for a package verification error. The FLUKA example returns 0; the PHITS examples return 1.
 
 The Kyoto replay starts from archived observation extracts. Repeating native readback requires the separately held execution receipts, fixed-host assets, and calibration evidence. [Kyoto evidence and dependencies](evidence/kyoto/README.md#evidence-and-scope)
 
@@ -90,7 +96,7 @@ results/venv/bin/python -m pip install numpy==2.2.6
 results/venv/bin/python -IB evidence/verify.py --out results/run-1
 ```
 
-In `results/run-1/verification.json`, `formal_transport` gives `ratio` values of **1.3192** for Fe-M01 and **1.3141** for Fe-C01. Each ratio divides the mean yield of 800 Geant4 batches by the mean yield of 40 FLUKA streams. For one Fe-M01 Geant4 batch and one independent FLUKA stream, the script also reconstructs yields from individual crossings and native `USRYIELD` cells. All other production yields are supplied per batch or stream. Use a fresh output directory for each run. [Verification report from this release](verification.json) · [Native outputs](evidence/example/formal-g000-f00/) · [Archived yields](evidence/units/)
+In `results/run-1/verification.json`, `formal_transport` gives `ratio` values of **1.3192** for Fe-M01 and **1.3141** for Fe-C01. Each ratio divides the mean yield of 800 Geant4 batches by the mean yield of 40 FLUKA streams. For one Fe-M01 Geant4 batch and one independent FLUKA stream, the script also reconstructs yields from individual crossings and native `USRYIELD` cells. All other production yields are supplied per batch or stream. Use a fresh output directory for each run. [Thin-target verification report](verification.json) · [Native outputs](evidence/example/formal-g000-f00/) · [Archived yields](evidence/units/)
 
 The simulations used Geant4 11.4.3 and CERN FLUKA 4-5.2. For Geant4 see S. Agostinelli et al., *Nucl. Instrum. Meth. A* **506**, 250–303 (2003), J. Allison et al., *IEEE Trans. Nucl. Sci.* **53**, 270–278 (2006), and J. Allison et al., *Nucl. Instrum. Meth. A* **835**, 186–225 (2016). For FLUKA see C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022), and G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [Geant4 publications](https://geant4.web.cern.ch/about/publications.html) · [CERN FLUKA](https://fluka.cern/) · [FLUKA references](https://fluka.cern/documentation/references)
 
