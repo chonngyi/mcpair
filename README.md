@@ -1,6 +1,6 @@
 # MCPair
 
-**A checking kernel for Monte Carlo inputs written by language models.**
+**A checking kernel for Geant4, FLUKA, and PHITS inputs written by language models.**
 
 Cross-code comparisons depend on the physical choices behind each input: reaction models, transport settings, nuclear data, and the definition of the scored quantity. MCPair makes those choices explicit. The language model writes each program's native inputs; a checking kernel uses a shared specification and native execution evidence to produce a **paired setting record**.
 
@@ -9,6 +9,16 @@ The record connects what each program actually used, what the author declared, a
 The project has grown from thin-target Geant4/FLUKA checks to the Kyoto thick-lead case and a shared exit-spectrum contract reused with PHITS. This repository contains the setting records, executable contract replays, and thin-target numerical reproduction.
 
 [Kyoto examples](evidence/kyoto/README.md) · [Thin-target records](evidence/records/) · [Run the companion](#offline-reproduction)
+
+## Supported programs
+
+| Program | Recorded version | Current examples and checks |
+| --- | --- | --- |
+| **Geant4** | 11.4.3 | Native settings and scoring evidence for the thin-target and Kyoto pairs |
+| **CERN FLUKA** | 4-5.2 | Thin-target setting records and iron-yield reproduction; Kyoto settings and exit-spectrum checks |
+| **PHITS** | 3.370 | Kyoto setting observations and the shared exit-spectrum contract, paired with Geant4 |
+
+Current pairings are **Geant4/FLUKA** for the thin-target and Kyoto cases, and **Geant4/PHITS** for the Kyoto extension. [PHITS results and task coverage](#carrying-the-contract-to-phits)
 
 ## From native inputs to physical records
 
@@ -149,7 +159,11 @@ The supported cases use the retained input formats and collectors. Thin-target r
 
 ## Transport software
 
-The simulations used Geant4 11.4.3 and CERN FLUKA 4-5.2. For Geant4 see S. Agostinelli et al., *Nucl. Instrum. Meth. A* **506**, 250–303 (2003), J. Allison et al., *IEEE Trans. Nucl. Sci.* **53**, 270–278 (2006), and J. Allison et al., *Nucl. Instrum. Meth. A* **835**, 186–225 (2016). For FLUKA see C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022), and G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [Geant4 publications](https://geant4.web.cern.ch/about/publications.html) · [CERN FLUKA](https://fluka.cern/) · [FLUKA references](https://fluka.cern/documentation/references)
+The archived versions are listed under [Supported programs](#supported-programs). References for the three transport codes:
+
+- **Geant4:** S. Agostinelli et al., *Nucl. Instrum. Meth. A* **506**, 250–303 (2003); J. Allison et al., *IEEE Trans. Nucl. Sci.* **53**, 270–278 (2006); J. Allison et al., *Nucl. Instrum. Meth. A* **835**, 186–225 (2016). [Geant4 publications](https://geant4.web.cern.ch/about/publications.html)
+- **CERN FLUKA:** C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022); G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [FLUKA references](https://fluka.cern/documentation/references)
+- **PHITS:** T. Sato et al., *J. Nucl. Sci. Technol.* **61**, 127–135 (2024). [PHITS and references](https://phits.jaea.go.jp/)
 
 ## Licensing
 
