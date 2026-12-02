@@ -1,57 +1,55 @@
 # MCPair
 
-**A checking kernel for Geant4, FLUKA, and PHITS inputs written by language models.**
+**Pre-transport verification of physics settings and observables across LLM-generated Geant4, FLUKA, and PHITS inputs.**
 
-Cross-code comparisons depend on the physical choices behind each input: reaction models, transport settings, nuclear data, and the definition of the scored quantity. MCPair makes those choices explicit. The language model writes each program's native inputs; a checking kernel uses a shared specification and native execution evidence to produce a **paired setting record**.
+When large language models write native inputs for Monte Carlo particle transport, simulations can run cleanly and even agree closely while masking opposite physics defaults or silent tally defects. **MCPair** treats the language model strictly as an untrusted generator and places a deterministic verification kernel between input generation and production transport. Reading bound native inputs, lightweight initialization or probe receipts, and fixed scoring code, the kernel produces one **paired setting record** that separates what each code actually executed from what the author declared and what the task requires.
 
-The record connects what each program actually used, what the author declared, and how the two configurations relate. This gives a concrete basis for the next question: **which setting changes the result, and by how much?**
+This public companion archives executable offline contract replays across **Geant4 11.4.3**, **CERN FLUKA 4-5.2**, and **PHITS 3.370**, together with full numerical reproduction for the 800 MeV thin-iron benchmark.
 
-The project has grown from thin-target Geant4/FLUKA checks to the Kyoto thick-lead case and a shared exit-spectrum contract reused with PHITS. This repository contains the setting records, executable contract replays, and thin-target numerical reproduction.
+[Supported codes](#supported-codes) · [Architecture](#architecture-and-paired-records) · [Thin-target case](#thin-target-verification-and-yield-shifts-800-mev-fepb) · [Kyoto and PHITS](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) · [Offline reproduction](#offline-reproduction)
 
-[Kyoto examples](evidence/kyoto/README.md) · [Thin-target records](evidence/records/) · [Run the companion](#offline-reproduction)
+---
 
-## Supported programs
+## Supported codes
 
-| Program | Recorded version | Current examples and checks |
+| Program | Version | Verified pairs and archived evidence |
 | --- | --- | --- |
-| **Geant4** | 11.4.3 | Native settings and scoring evidence for the thin-target and Kyoto pairs |
-| **CERN FLUKA** | 4-5.2 | Thin-target setting records and iron-yield reproduction; Kyoto settings and exit-spectrum checks |
-| **PHITS** | 3.370 | Kyoto setting observations and the shared exit-spectrum contract, paired with Geant4 |
+| **Geant4** | 11.4.3 | Thin-target Fe/Pb setting records, iron yield reproduction, and Kyoto paired baseline |
+| **CERN FLUKA** | 4-5.2 | Thin-target Fe/Pb setting records, tally-repair trace, iron yield reproduction, and Kyoto pair |
+| **PHITS** | 3.370 | Kyoto setting observations and shared exit-spectrum sub-contract, paired with Geant4 |
 
-Current pairings are **Geant4/FLUKA** for the thin-target and Kyoto cases, and **Geant4/PHITS** for the Kyoto extension. [PHITS results and task coverage](#carrying-the-contract-to-phits)
+Current archived pairs cover **Geant4/FLUKA** on 800 MeV thin iron/lead and 107 MeV stopping lead, and **Geant4/PHITS** on the 107 MeV stopping-lead exit-spectrum sub-contract.
 
-## From native inputs to physical records
+## Architecture and paired records
 
-MCPair separates input generation, evidence extraction, and contract checking. Program-specific readers establish effective settings; the kernel checks them against the task and records their cross-code relationship. The same structure accommodates an aligned setting, a documented program-specific difference, or an item whose effective value is still unknown.
+MCPair separates untrusted input generation, runtime evidence extraction, and deterministic contract checking before production histories are committed.
 
 ```mermaid
 flowchart LR
-    subgraph Inputs["Task and generation"]
+    subgraph Inputs["Untrusted generation"]
         direction TB
         Spec["Shared physical specification"]:::spec --> LLM["Language model"]:::llm
-        LLM --> Decks["Native inputs and declarations"]:::llm
+        LLM --> Decks["Native inputs &<br/>optional declarations"]:::llm
     end
-    subgraph Evidence["Program evidence"]
+    subgraph Evidence["Lightweight native receipts"]
         direction TB
-        Run["Paired native runs<br/>initialization and short probes"]:::code
-        Read["Program-specific readback"]:::code
-        Run --> Read
+        Run["Init runs & short probes<br/>(Geant4, FLUKA, PHITS)"]:::code --> Read["Program-specific readback &<br/>fixed scoring code"]:::code
     end
-    subgraph Check["MCPair kernel"]
+    subgraph Kernel["MCPair deterministic kernel"]
         direction TB
-        Contract["Settings and scoring contracts"]:::kernel --> Record["Paired setting record"]:::record
+        Contract["Settings & scoring contracts"]:::kernel --> Record["Paired setting record<br/>(4 separate judgments)"]:::record
     end
-    subgraph Use["Use the record"]
+    subgraph Action["Researcher decision"]
         direction TB
-        Revise["Revise inputs or declarations"]:::feedback
-        Compare["Select references<br/>and interpret differences"]:::result
+        Fix["Update declarations or<br/>repair native cards"]:::feedback
+        Interpret["Select aligned reference &<br/>quantify differences"]:::result
     end
     Decks --> Run
     Decks --> Contract
     Spec --> Contract
     Read --> Contract
-    Record --> Revise
-    Record --> Compare
+    Record --> Fix
+    Record --> Interpret
 
     classDef spec fill:#F1F5F9,stroke:#64748B,color:#0F172A
     classDef llm fill:#F3E8FF,stroke:#7C3AED,color:#2E1065
@@ -62,67 +60,67 @@ flowchart LR
     classDef result fill:#DCFCE7,stroke:#16A34A,color:#14532D
 ```
 
-The Kyoto record keeps four questions separate:
+Each paired record evaluates four judgments independently:
 
-| Question | What the record provides |
+| Judgment | What the record captures |
 | --- | --- |
-| What did the program use? | Effective values, evidence grades, and source locations |
-| Does the declaration describe that setting? | A declaration check against the observed value |
-| Does the setting satisfy the task? | A requirement check against the shared specification |
-| How do the two programs relate? | Alignment, registered differences, conflicts, or unresolved items |
+| **Effective setting** | Executed values, evidence grades, and native source locators |
+| **Declaration accuracy** | Whether structured author declarations match runtime readback |
+| **Task conformance** | Whether effective settings and tallies satisfy the shared specification |
+| **Cross-code relation** | Aligned settings, registered program differences, conflicts, or unprinted items |
 
-This separation preserves useful information when a configuration needs revision. A setting can be observed clearly yet disagree with the task; two programs can share a scoring definition while retaining different reaction models or nuclear-data libraries. [Kyoto contract](evidence/kyoto/src/xcode_accept/artifact_kernel/kyoto/contract.py) · [Example observations](evidence/kyoto/observations/)
+Keeping these four verdicts separate gives an unambiguous rule before running production histories: retain conforming native decks when only declarations err, repair cards and re-verify when the effective observable deviates, and record shared scoring sub-contracts without overclaiming whole-task completion. [Kyoto contract](evidence/kyoto/src/xcode_accept/artifact_kernel/kyoto/contract.py) · [Thin-target kernel](evidence/settings-source/base_kernel.py) · [Example observations](evidence/kyoto/observations/)
 
-## From thin targets to Kyoto
+## Thin-target verification and yield shifts (800 MeV Fe/Pb)
 
-The thin-target work established how a setting record can distinguish an incorrect input from an incorrect description of that input, and guide reference selection before production. Kyoto extends that approach to a thick target, where the neutron observable is defined at escape from the target and combines contributions from several surfaces.
+### Tally repair versus declaration updates
 
-### A shared exit-spectrum definition
+Separating task conformance from declaration accuracy isolates two opposite remedies across archived 800 MeV thin-target pairs:
 
-The Kyoto case uses 107 MeV protons incident on a natural-lead cylinder, 24 mm in radius and 30 mm long. Its common observable is the outward neutron crossing yield from the front, curved side, and back surfaces. The contract fixes the parts of this definition that must agree across programs:
+- **Silent cross-section tally defect (card repair required):** An archived iron development deck passed clean execution and all 13 initial physics checks, yet FLUKA's initialization output showed `USRYIELD` scoring a plain differential cross section (`adopted cross section: 20.534 mb` for hydrogen) instead of per-primary neutron yield. Rewriting the cards to yield mode (`ixa=3`, unit `+21`) restored the intended observable (`1.0 mb` nominal factor). [Native output](evidence/records/early-Fe-scoring.json#L85-L129) · [Scoring record](evidence/records/early-Fe-scoring.json#L274-L339)
+- **Declaration-only updates (valid decks preserved):** Four thin iron and lead evaluation pairs (`Fe-M01`, `Fe-C01`, `Pb-M01`, `Pb-C01`) passed all shared physics and scoring checks in round 1 while misreporting Geant4 target proton cut (`P26`), neutron cutoff presence (`P23`), or exact library IDs (`P28`). Updating only the structured declarations cleared all 22 checks in round 2 with every native input file checksum-identical. [Fe-M01 r2 record](evidence/records/Fe-M01-r2.json#L48-L70) · [All thin-target records](evidence/records/)
 
-| Quantity | Shared definition |
+### Switch alignment versus output proximity
+
+On 800 MeV protons incident on thin natural iron (4π, 35.18–107.29 MeV), default Geant4 (`QGSP_INCLXX_HP`, cascade clustering on) and CERN FLUKA (`PRECISIO`, coalescence off) give a misleading near-unity free-neutron yield ratio of **1.022 ± 0.022** (±2 MCSE). Either enabling FLUKA coalescence (**+0.293**, to **1.315 ± 0.029**) or counting light-ion-bound neutrons on the same default histories (**+0.320**, to **1.341 ± 0.029**) shifts the ratio by ~0.3; once switches are aligned (both on: **1.315**, both off: **1.360**), Geant4 exceeds FLUKA by **31–36%**. [Full 2×2 matrix](evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv#L1-L9)
+
+Because pre-transport readbacks confirmed clustering and coalescence active on both sides for `Fe-M01` and `Fe-C01`, both pairs selected the both-on reference (**1.315**) prior to production transport. Production runs (8 million primaries per code) reproduced it at **1.3192 ± 0.0254** (`Fe-M01`) and **1.3141 ± 0.0269** (`Fe-C01`). [Preselected protocol](evidence/records/formal-transport-plan.json#L14-L25)
+
+![Geant4/FLUKA free-neutron yield ratios for thin natural iron, comparing clustering configurations and two verified production runs](assets/iron-yield-ratios.svg)
+
+*Shaded band: ±2 MCSE around the preselected both-on reference (`1.315`). Production compatibility combines reference and production standard errors.* [Plot script](assets/plot_iron_ratios.py)
+
+## Thick-target contract and PHITS reuse (107 MeV Kyoto Pb)
+
+### Shared multi-surface exit-spectrum sub-contract
+
+The thick-target extension models 107 MeV protons on a bare natural-lead cylinder (24 mm radius, 30 mm length) and binds native Geant4, FLUKA, and PHITS 3.370 tallies to one six-bin observable:
+
+| Component | Shared contract definition |
 | --- | --- |
-| Counted event | Outward neutron crossing weight, summed over all three surfaces |
-| Neutron energy | Kinetic energy at target exit; bins `[0.7, 2)` and `[2, 20)` MeV |
-| Polar angle | Relative to the incident beam; full-azimuth rings within ±2.5° of 60°, 90°, and 120° |
-| Denominator | All completed incident protons, including histories with zero contribution, times energy-bin width and ring solid angle |
+| **Counted event** | Outward free-neutron crossing weight summed over front, curved side, and rear surfaces |
+| **Exit energy** | Kinetic energy at target exit in `[0.7, 2)` and `[2, 20)` MeV |
+| **Polar angle** | Full-azimuth ±2.5° rings at 60°, 90°, and 120° relative to the incident `+z` beam axis |
+| **Normalization** | Divided by all completed incident protons (including zero contributors), ΔE, and ring ΔΩ |
 
-The result is one six-bin observable in neutrons per incident proton, MeV, and sr, expressed through different native scoring systems. The contract checks the angle reference, surface coverage, crossing weights, and normalization together. Settings such as material temperature, nuclear-data temperature, production cuts, and transport cutoffs retain their own identities in the accompanying physical record. [Shared scoring contract](evidence/kyoto/src/xcode_accept/artifact_kernel/exit_spectrum.py) · [Physical inventory](evidence/kyoto/src/xcode_accept/artifact_kernel/kyoto/inventory.py)
+The contract verifies surface coverage, polar reference axis, crossing weights, and normalization jointly, while code-specific settings (temperature, cutoffs, de-excitation models, nuclear-data libraries) retain explicit entries in the accompanying physical inventory. [Exit-spectrum contract](evidence/kyoto/src/xcode_accept/artifact_kernel/exit_spectrum.py) · [Physical inventory](evidence/kyoto/src/xcode_accept/artifact_kernel/kyoto/inventory.py)
 
-### Carrying the contract to PHITS
+### Contract reuse across Geant4/FLUKA and Geant4/PHITS 3.370
 
-The Geant4/PHITS extension reuses the same exit-spectrum contract as Geant4/FLUKA. Program-specific observations supply the evidence, while the common predicate checks the physical definition. This makes the extension visible in the record itself:
+Applying the identical exit-spectrum sub-contract to Geant4/FLUKA and three archived versions of a Geant4/PHITS task separates scoring conformance from whole-task delivery:
 
-| Archived pair | Exit-spectrum contract | Original task requirements |
-| --- | --- | --- |
-| Geant4/FLUKA | Pass | Listed requirements pass |
-| Geant4/PHITS, initial attempt | Native tally error retained | Conflict |
-| Geant4/PHITS, two revisions | Pass | Per-history variance and full parameter echo remain missing |
+| Archived pair | Exit-spectrum sub-contract | Requested task requirements | Key diagnostic |
+| --- | --- | --- | --- |
+| `fluka` (Geant4/FLUKA) | **Pass** | **Pass** (listed checks) | All listed geometry, source, and 6-bin scoring checks satisfied |
+| `phits-first` (initial attempt) | **Conflict** | **Conflict** | Halted pre-transport on `Unknown axis name` in `[T-Cross]` |
+| `phits-raw` (log-only revision) | **Pass** | **Conflict** | Scoring passes; per-history variance and full parameter echo missing |
+| `phits-feedback` (feedback revision) | **Pass** | **Conflict** | Scoring passes; same two task requirements remain open |
 
-The PHITS examples show how the kernel records a successful scoring component alongside unfinished task requirements. They also preserve the initial `Unknown axis name` error and both subsequent versions, making the progression inspectable. The four replays comprise one FLUKA case and three versions of the PHITS task, each paired with the same Geant4 example. [Inputs, observations, and expected verdicts](evidence/kyoto/README.md)
-
-## Physical choices in the thin-target case
-
-### Scoring the intended quantity
-
-In an earlier iron development case, the physics-setting checks passed, but FLUKA's native output identified a differential cross section where the task required yield per incident proton. The adopted cross-section factor was **20.534 mb**. Reading the scorer's normalization exposed an input change that was needed before the two results could represent the same observable. [Input and native output](evidence/records/early-Fe-scoring.json#L85-L129) · [Scoring record](evidence/records/early-Fe-scoring.json#L274-L339)
-
-### Choosing the comparison from settings
-
-For 800 MeV protons on thin natural iron, the archived default Geant4/FLUKA free-neutron yield ratio was **1.022**. With clustering enabled in both codes, the ratio was **1.315** for the same 4π, 35.18064–107.29429 MeV observable. The two comparisons used different clustering choices: numerical proximity alone did not identify the appropriate reference. [Four setting combinations](evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv#L1-L9)
-
-Initialization records for two later input pairs showed clustering enabled on both sides. Their production plan therefore selected the both-on reference before transport, and both production ratios agreed with it within two combined Monte Carlo standard errors. This connects the setting record to a reproducible numerical decision. [Initialization record](evidence/records/Fe-M01-r2.json#L48-L70) · [Preselected reference](evidence/records/formal-transport-plan.json#L14-L25)
-
-![Geant4/FLUKA free-neutron yield ratios for thin natural iron, comparing clustering configurations and two subsequent production runs](assets/iron-yield-ratios.svg)
-
-*The shaded band spans two Monte Carlo standard errors (MCSE) around the reference ratio. The compatibility test combines the reference and production standard errors.* [Figure script](assets/plot_iron_ratios.py)
+The two runnable PHITS revisions are checked separately against the same Geant4 reference input, keeping the progression from pre-transport halt to verified scoring sub-contract inspectable. [Kyoto companion details](evidence/kyoto/README.md)
 
 ## Offline reproduction
 
-### Kyoto records
-
-Run from the repository root with Python 3.10 or newer. The Kyoto replay uses only the standard library.
+### 1. Kyoto setting and scoring replays (Python 3.10+, standard library only)
 
 ```sh
 python3 -IB evidence/kyoto/verify.py --check
@@ -130,11 +128,9 @@ python3 -IB evidence/kyoto/verify.py --example fluka --json
 python3 -IB evidence/kyoto/verify.py --example phits-feedback --json
 ```
 
-`--check` returns 0 when all four archived verdicts are reproduced. Individual cases return 0 for satisfied task requirements, 1 for unmet requirements, and 2 for a package verification error. Inspect `table`, `physical_inventory`, and `scoring.pair` in the JSON output for the setting record and common scoring check.
+`--check` verifies file hashes and reproduces all four archived verdicts (exit code `0`). Single-case invocations return `0` when all listed task requirements pass, `1` when expected unmet requirements remain, and `2` on integrity failure. Inspect `table`, `physical_inventory`, and `scoring.pair` in the JSON output.
 
-### Iron yields
-
-Use Python 3.13 with NumPy 2.2.6. Once NumPy is installed, verification runs offline.
+### 2. Thin-iron yield and covariance reproduction (Python 3.13, NumPy 2.2.6)
 
 ```sh
 python3 -m venv results/venv
@@ -142,29 +138,27 @@ results/venv/bin/python -m pip install numpy==2.2.6
 results/venv/bin/python -IB evidence/verify.py --out results/run-1
 ```
 
-The generated `verification.json` reports production ratios of **1.3192** and **1.3141**, computed from 800 Geant4 batches and 40 FLUKA streams per pair. Use a fresh output directory for each run. [Verification report](verification.json) · [Archived yields](evidence/units/)
+Reproduces `1.3192` (`Fe-M01`) and `1.3141` (`Fe-C01`) from 800 Geant4 batches and 40 FLUKA streams per pair, reconstructs `Fe-M01/g000-f00` directly from native files, and verifies all 71 manifest-bound files, 1,650 tabulated rows, and 58,320 covariance elements (always pass a fresh `--out` directory). [Reference verification report](verification.json)
 
-## Evidence and coverage
+## Repository layout and scope
 
-The public materials provide two complementary forms of reproduction:
+| Path | Contents |
+| --- | --- |
+| [evidence/kyoto/](evidence/kyoto/) | Kyoto contract code, extracted observations, input copies, manifest, and `verify.py` |
+| [evidence/records/](evidence/records/) | Thin-target paired records (`Fe`/`Pb` r1 & r2, `early-Fe-scoring.json`, transport plan) |
+| [evidence/settings-source/](evidence/settings-source/) | Thin-target verification kernel, checklist, and scoring/reduction modules |
+| [evidence/units/](evidence/units/) & [evidence/example/](evidence/example/) | Per-unit iron yields and native Geant4/FLUKA files for `Fe-M01/g000-f00` |
+| [evidence/experiments/](evidence/experiments/) | Thin-iron switch-matrix datasets, analysis scripts, and [METHODS.md](evidence/experiments/recorded-input-transport/METHODS.md) |
+| [assets/](assets/) | Thin-iron yield-ratio figure and reproducible plotting script |
 
-| Material | Starting evidence | Reproduced output |
-| --- | --- | --- |
-| Thin-target iron | Archived production yields, plus native crossings and tally cells for one batch and stream | Yield ratios, Monte Carlo uncertainties, and figure data |
-| Kyoto | Observation extracts from the retained native jobs, with input identities and source locators | Paired setting records and task/scoring verdicts using the native checker's contract code |
-
-The Kyoto extracts come from short interface probes. Repeating their native binding and readback requires the separately held execution receipts, fixed collectors, and calibration assets. Effective-value evidence and unresolved physical items remain explicit in the records. [Kyoto evidence and scope](evidence/kyoto/README.md#evidence-and-scope) · [Thin-target native example](evidence/example/formal-g000-f00/)
-
-The supported cases use the retained input formats and collectors. Thin-target records include a separate register of 19 additional physical settings; Kyoto maps the physical inventory to the evidence available in each program. These records provide the basis for targeted revisions and setting-sensitivity comparisons.
+**Scope of this companion:** Thin-target verification checks 22 explicit runtime and scoring items alongside 19 separately registered internal settings, reproducing yields and covariances offline from archived units and one native batch/stream pair. Kyoto replays evaluate the native contract code directly on observation extracts from short interface probes; repeating native binding, readback, and transport requires the separately archived raw receipts, fixed host collectors, calibration assets, and local transport installations.
 
 ## Transport software
 
-The archived versions are listed under [Supported programs](#supported-programs). References for the three transport codes:
-
-- **Geant4:** S. Agostinelli et al., *Nucl. Instrum. Meth. A* **506**, 250–303 (2003); J. Allison et al., *IEEE Trans. Nucl. Sci.* **53**, 270–278 (2006); J. Allison et al., *Nucl. Instrum. Meth. A* **835**, 186–225 (2016). [Geant4 publications](https://geant4.web.cern.ch/about/publications.html)
-- **CERN FLUKA:** C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022); G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [FLUKA references](https://fluka.cern/documentation/references)
-- **PHITS:** T. Sato et al., *J. Nucl. Sci. Technol.* **61**, 127–135 (2024). [PHITS and references](https://phits.jaea.go.jp/)
+- **Geant4 11.4.3:** S. Agostinelli et al., *Nucl. Instrum. Meth. A* **506**, 250–303 (2003); J. Allison et al., *IEEE Trans. Nucl. Sci.* **53**, 270–278 (2006); J. Allison et al., *Nucl. Instrum. Meth. A* **835**, 186–225 (2016). [Geant4 publications](https://geant4.web.cern.ch/about/publications.html)
+- **CERN FLUKA 4-5.2:** C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022); G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [FLUKA references](https://fluka.cern/documentation/references)
+- **PHITS 3.370:** T. Sato et al., *J. Nucl. Sci. Technol.* **61**, 127–135 (2024). [PHITS references](https://phits.jaea.go.jp/)
 
 ## Licensing
 
-MCPair code and the physics checklist use the MIT License. Original research data, records, documentation and figures use CC BY 4.0. The archived FLUKA output files and quoted third-party material retain their original notices and are excluded from both grants. [Licence scope and attribution](LICENSE)
+MCPair code and physics checklists use the **MIT License**; original research data, records, documentation, and figures use **CC BY 4.0**. Archived FLUKA outputs and quoted third-party materials retain their original notices and are excluded from both licenses. [LICENSE](LICENSE)
