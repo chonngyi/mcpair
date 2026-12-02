@@ -24,41 +24,9 @@ Current archived pairs cover **Geant4/FLUKA** on 800 MeV thin iron/lead and 107 
 
 MCPair separates untrusted input generation, runtime evidence extraction, and deterministic contract checking before production histories are committed.
 
-```mermaid
-flowchart LR
-    subgraph Inputs["Untrusted generation"]
-        direction TB
-        Spec["Shared physical specification"]:::spec --> LLM["Language model"]:::llm
-        LLM --> Decks["Native inputs &<br/>optional declarations"]:::llm
-    end
-    subgraph Evidence["Lightweight native receipts"]
-        direction TB
-        Run["Init runs & short probes<br/>(Geant4, FLUKA, PHITS)"]:::code --> Read["Program-specific readback &<br/>fixed scoring code"]:::code
-    end
-    subgraph Kernel["MCPair deterministic kernel"]
-        direction TB
-        Contract["Settings & scoring contracts"]:::kernel --> Record["Paired setting record<br/>(4 separate judgments)"]:::record
-    end
-    subgraph Action["Researcher decision"]
-        direction TB
-        Fix["Update declarations or<br/>repair native cards"]:::feedback
-        Interpret["Select aligned reference &<br/>quantify differences"]:::result
-    end
-    Decks --> Run
-    Decks --> Contract
-    Spec --> Contract
-    Read --> Contract
-    Record --> Fix
-    Record --> Interpret
+![MCPair pre-transport verification architecture](assets/architecture.svg)
 
-    classDef spec fill:#F1F5F9,stroke:#64748B,color:#0F172A
-    classDef llm fill:#F3E8FF,stroke:#7C3AED,color:#2E1065
-    classDef code fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
-    classDef kernel fill:#DBEAFE,stroke:#1D4ED8,color:#1E3A8A,stroke-width:2px
-    classDef record fill:#EFF6FF,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
-    classDef feedback fill:#FFEDD5,stroke:#EA580C,color:#7C2D12
-    classDef result fill:#DCFCE7,stroke:#16A34A,color:#14532D
-```
+*Pre-transport workflow from untrusted LLM inputs and lightweight native receipts through the four-judgment kernel to researcher decisions.* [Diagram script](assets/draw_architecture.py)
 
 Each paired record evaluates four judgments independently:
 
@@ -149,7 +117,7 @@ Reproduces `1.3192` (`Fe-M01`) and `1.3141` (`Fe-C01`) from 800 Geant4 batches a
 | [evidence/settings-source/](evidence/settings-source/) | Thin-target verification kernel, checklist, and scoring/reduction modules |
 | [evidence/units/](evidence/units/) & [evidence/example/](evidence/example/) | Per-unit iron yields and native Geant4/FLUKA files for `Fe-M01/g000-f00` |
 | [evidence/experiments/](evidence/experiments/) | Thin-iron switch-matrix datasets, analysis scripts, and [METHODS.md](evidence/experiments/recorded-input-transport/METHODS.md) |
-| [assets/](assets/) | Thin-iron yield-ratio figure and reproducible plotting script |
+| [assets/](assets/) | Architecture diagram, thin-iron yield-ratio figure, and generator scripts |
 
 **Scope of this companion:** Thin-target verification checks 22 explicit runtime and scoring items alongside 19 separately registered internal settings, reproducing yields and covariances offline from archived units and one native batch/stream pair. Kyoto replays evaluate the native contract code directly on observation extracts from short interface probes; repeating native binding, readback, and transport requires the separately archived raw receipts, fixed host collectors, calibration assets, and local transport installations.
 
