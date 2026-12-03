@@ -6,7 +6,7 @@ When large language models write native inputs for Monte Carlo particle transpor
 
 This public companion archives executable offline contract replays across **Geant4 11.4.3**, **CERN FLUKA 4-5.2**, and **PHITS 3.370**, together with full numerical reproduction for the 800 MeV thin-iron benchmark.
 
-[Supported codes](#supported-codes) · [Architecture](#architecture-and-paired-records) · [Thin-target case](#thin-target-verification-and-yield-shifts-800-mev-fepb) · [Kyoto and PHITS](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) · [Offline reproduction](#offline-reproduction)
+[Supported codes](#supported-codes) · [Architecture](#architecture-and-paired-records) · [Codex CLI compatibility](#codex-cli-and-coding-agent-compatibility) · [Thin-target case](#thin-target-verification-and-yield-shifts-800-mev-fepb) · [Kyoto and PHITS](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) · [Offline reproduction](#offline-reproduction)
 
 ---
 
@@ -38,6 +38,10 @@ Each paired record evaluates four judgments independently:
 | **Cross-code relation** | Aligned settings, registered program differences, conflicts, or unprinted items |
 
 Keeping these four verdicts separate gives an unambiguous rule before running production histories: retain conforming native decks when only declarations err, repair cards and re-verify when the effective observable deviates, and record shared scoring sub-contracts without overclaiming whole-task completion. [Kyoto contract](evidence/kyoto/src/xcode_accept/artifact_kernel/kyoto/contract.py) · [Thin-target kernel](evidence/settings-source/base_kernel.py) · [Example observations](evidence/kyoto/observations/)
+
+### Codex CLI and coding-agent compatibility
+
+All LLM-authored input-generation and review experiments archived with MCPair were executed with **`gpt-6.1-sol` (`high` reasoning effort)** inside **Codex CLI**. Because MCPair runs strictly as standalone Python CLI commands operating on native input files, optional JSON declarations, and runtime receipts—returning structured JSON/Markdown verdicts with standard exit codes (`0` pass, `1` open task requirements, `2` integrity failure)—it is **directly compatible with Codex CLI workflows** without requiring any vendor-specific plugin or model modification, and transfers cleanly to other CLI-based coding agents (such as Claude Code or custom shell pipelines).
 
 ## Thin-target verification and yield shifts (800 MeV Fe/Pb)
 
