@@ -1,10 +1,25 @@
 # MCPair
 
-**Pre-transport verification of physics settings and observables across LLM-generated Geant4, FLUKA, and PHITS inputs.**
+**Cross-code verification of LLM-generated inputs for Geant4, FLUKA, and PHITS**
 
-When large language models write native inputs for Monte Carlo particle transport, simulations can run cleanly and even agree closely while masking opposite physics defaults or silent tally defects. **MCPair** treats the language model strictly as an untrusted generator and places a deterministic verification kernel between input generation and production transport. Reading bound native inputs, lightweight initialization or probe receipts, and fixed scoring code, the kernel produces one **paired setting record** that separates what each code actually executed from what the author declared and what the task requires.
+Two Monte Carlo particle transport codes can predict nearly identical neutron yields with different physics settings. In the [800 MeV proton benchmark on thin iron](#within-code-switch-responses-versus-output-proximity), the default Geant4/FLUKA free-neutron yield ratio was **1.022 ± 0.022** (4π, 35.18–107.29 MeV, ±2 MCSE). Geant4 had light-cluster formation enabled and CERN FLUKA had coalescence disabled.
 
-This public companion archives executable offline contract replays across **Geant4 11.4.3**, **CERN FLUKA 4-5.2**, and **PHITS 3.370**, together with full numerical reproduction for the 800 MeV thin-iron benchmark.
+MCPair checks physics settings and tallies before production runs. It treats large language models (LLMs) as untrusted input generators. A deterministic kernel reads the native inputs, initialization or probe output, and scoring code. The [paired setting record](#architecture-and-paired-records) shows what each code used, what the input author declared, and what the task required.
+
+**Try it offline** from the repository root with Python 3.10+. The [Kyoto neutron exit spectrum example](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) needs only the Python standard library.
+
+```sh
+python3 -IB evidence/kyoto/verify.py --check
+```
+
+An exit code of `0` means all four archived verdicts were reproduced, including the expected PHITS conflicts. With NumPy you can also [reproduce the thin-iron neutron yields and covariances](#offline-reproduction) from archived Geant4 and FLUKA results.
+
+<details>
+<summary>中文简介 · 蒙特卡罗粒子输运的跨程序输入核查</summary>
+
+MCPair 在正式计算前核对大语言模型生成的 Geant4、FLUKA 和 PHITS 输入，检查物理设置和计分定义是否符合共同的计算要求。利用仓库中的公开记录，可以离线核查京都厚铅靶的出射中子能谱计分，也可以复算薄铁靶的中子产额与协方差。
+
+</details>
 
 [Supported codes](#supported-codes) · [Architecture](#architecture-and-paired-records) · [Codex CLI compatibility](#codex-cli-and-coding-agent-compatibility) · [Thin-target case](#thin-target-verification-and-yield-shifts-800-mev-fepb) · [Kyoto and PHITS](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) · [Offline reproduction](#offline-reproduction)
 
