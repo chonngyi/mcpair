@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大模型修订的 PHITS 输入仍缺两项输出 | MCPair</title>
+  <meta name="description" content="大模型生成的蒙卡输入已能运行，计分也通过核查，为什么任务仍未完成？用 Geant4 与 PHITS 存档复核逐历史方差与参数回显。">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/zh/llm-input-review.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/llm-input-review.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/llm-input-review.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/llm-input-review.html">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="大模型修订的 PHITS 输入仍缺两项输出 | MCPair">
+  <meta property="og:description" content="大模型生成的蒙卡输入已能运行，计分也通过核查，为什么任务仍未完成？用 Geant4 与 PHITS 存档复核逐历史方差与参数回显。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/zh/llm-input-review.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · 蒙卡输入核查与计分">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "大模型修订的 PHITS 输入仍缺两项输出",
+  "description": "大模型生成的蒙卡输入已能运行，计分也通过核查，为什么任务仍未完成？用 Geant4 与 PHITS 存档复核逐历史方差与参数回显。",
+  "url": "https://chonngyi.github.io/mcpair/zh/llm-input-review.html",
+  "inLanguage": "zh",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "大模型修订的 PHITS 输入仍缺两项输出",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/examples.json",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-feedback/lead.inp#L4-L8",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-feedback.json#L600-L638",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-feedback.json#L840-L879",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-raw.json#L840-L879",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r1.json#L191-L206",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L191-L206"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">跳至正文</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · 首页"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="主导航">
+      <a href="./#cases">案例</a><a href="iron-data.html">数据</a>
+      <a href="checklist.html">核查清单</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="../llm-input-review.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">大模型输入 · 任务完整性</p>
+<h1>大模型修订的 PHITS 输入仍缺两项输出</h1>
+<p class="lead">两份 PHITS 3.370 修订输入都满足六格出靶谱计分定义，但都缺少任务要求的逐历史方差和完整参数回显。</p>
+<h2 id="replay">复现任务冲突</h2>
+<p>在<a href="https://github.com/chonngyi/mcpair">仓库</a>根目录用 Python 3.10 及以上版本回放按反馈修订的输入。配对的 Geant4 参考输入与<a href="phits-t-cross.html">初版报错案例</a>相同。</p>
+<pre><code>python3 -IB evidence/kyoto/verify.py --example phits-feedback --json</code></pre>
+<p>预期退出码为 <strong>1</strong>。在 <code>phits-feedback</code> 下，<code>scoring.verdict</code> 为 <code>pass</code>。展开 <code>requested_task.blockers</code> 可见两项冲突。</p>
+<h2 id="evidence">输入要求与实际读回</h2>
+<ul>
+<li><strong>history_variance</strong>　<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-feedback/lead.inp#L4-L8">输入</a>写了 <code>istdev = -1</code>，<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-feedback.json#L840-L879">读回</a>却是 <code>istdev=1</code>，且仅一批。还原用作分母的全部初级粒子数，仍无法据此得到逐历史方差。</li>
+<li><strong>full_parameter_echo</strong>　<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-feedback.json#L600-L638">输出摘录</a>缺少模型选择参数。其值应保留为未知，不能因未打印就填成零。</li>
+</ul>
+<p><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-raw.json#L840-L879">按日志修订版</a>也保留了这两项缺失。<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/examples.json">四份京都记录</a>均未单独绑定模型声明。</p>
+<h2 id="declaration">只需更正声明的情形</h2>
+<p>在另一份薄铁靶算例 Fe-M01 中，Geant4 质子产生截断的声明从 <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r1.json#L191-L206">0.1 mm</a> 改为 <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L191-L206">0 mm</a>。实际值始终是 0 mm。若只有说明写错，应保留已符合要求的原生输入。</p>
+<div class="related"><a href="./#cases">案例目录</a>
+<a href="checklist.html">对照案例核查清单</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>输运程序与文献</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · 原创图文和数据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">引用</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">许可与第三方材料</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蒙卡输入与计分核查清单 | MCPair</title>
+  <meta name="description" content="从判定追溯到原始字段。对照 FLUKA 计分卡、Geant4 截断声明与两份 PHITS 修订输入，分清三种不同的修改结果。">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/zh/checklist.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/checklist.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/checklist.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/checklist.html">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="蒙卡输入与计分核查清单 | MCPair">
+  <meta property="og:description" content="从判定追溯到原始字段。对照 FLUKA 计分卡、Geant4 截断声明与两份 PHITS 修订输入，分清三种不同的修改结果。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/zh/checklist.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · 蒙卡输入核查与计分">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "蒙卡输入与计分核查清单",
+  "description": "从判定追溯到原始字段。对照 FLUKA 计分卡、Geant4 截断声明与两份 PHITS 修订输入，分清三种不同的修改结果。",
+  "url": "https://chonngyi.github.io/mcpair/zh/checklist.html",
+  "inLanguage": "zh",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "蒙卡输入与计分核查清单",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/README.md",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r1.json#L191-L206",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L191-L206",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/settings-source/checklist.json"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">跳至正文</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · 首页"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="主导航">
+      <a href="./#cases">案例</a><a href="iron-data.html">数据</a>
+      <a href="checklist.html">核查清单</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="../checklist.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">证据导读 · 存档案例</p>
+<h1>蒙卡输入与计分核查清单</h1>
+<p class="lead">输入修订后，究竟改了什么？下面三份记录分别涉及计分卡、设置声明和两项仍未交付的输出。</p>
+<div class="actions"><a class="primary" href="../checklist.md" download>下载案例笔记 · 英文 Markdown</a><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/settings-source/checklist.json">薄靶原始清单</a></div>
+<h2 id="quantity">FLUKA 的计分量</h2>
+<p>早期薄铁靶记录的 <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339">S05 和 S06</a> 指向截面。对照<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535">修订后的读回</a>，一起看 <code>ixa</code> 和实际采用的截面因子。两次的用户归一因子均为 1。<a href="fluka-usryield.html">查看改卡过程</a>。</p>
+<h2 id="cut">Geant4 的截断声明与实际取值</h2>
+<p>在 Fe-M01 的<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r1.json#L191-L206">第一轮</a>和<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L191-L206">第二轮</a>中定位 P26，比较 <code>answer</code> 与 <code>effective</code>。质子产生截断的声明从 0.1 改成 0 mm，实际值始终是 0 mm。</p>
+<h2 id="outputs">PHITS 回放中的任务冲突</h2>
+<pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+<p>在仓库根目录执行，比较 <code>phits-raw</code> 和 <code>phits-feedback</code> 的 <code>scoring</code> 与 <code>requested_task</code>。退出码 0 表示连同存档中的冲突也复现了。<a href="llm-input-review.html">定位两项缺失的输出</a>。</p>
+<p class="note"><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/README.md">京都文件清单</a>校验分发副本，其中 PHITS 安装路径已替换。观测记录中的输入哈希标识实际执行的原件。</p>
+<div class="related"><a href="./#cases">案例目录</a>
+<a href="iron-data.html">薄铁靶数据</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>输运程序与文献</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · 原创图文和数据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">引用</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">许可与第三方材料</a></span></footer>
+</div>
+</body>
+</html>

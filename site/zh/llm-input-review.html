@@ -1,0 +1,16 @@
+大模型修订的 PHITS 输入仍缺两项输出
+大模型生成的蒙卡输入已能运行，计分也通过核查，为什么任务仍未完成？用 Geant4 与 PHITS 存档复核逐历史方差与参数回显。
+大模型输入 · 任务完整性
+<p class="lead">两份 PHITS 3.370 修订输入都满足六格出靶谱计分定义，但都缺少任务要求的逐历史方差和完整参数回显。</p>
+<h2 id="replay">复现任务冲突</h2>
+<p>在<a href="$repo">仓库</a>根目录用 Python 3.10 及以上版本回放按反馈修订的输入。配对的 Geant4 参考输入与<a href="phits-t-cross.html">初版报错案例</a>相同。</p>
+<pre><code>python3 -IB evidence/kyoto/verify.py --example phits-feedback --json</code></pre>
+<p>预期退出码为 <strong>1</strong>。在 <code>phits-feedback</code> 下，<code>scoring.verdict</code> 为 <code>pass</code>。展开 <code>requested_task.blockers</code> 可见两项冲突。</p>
+<h2 id="evidence">输入要求与实际读回</h2>
+<ul>
+<li><strong>history_variance</strong>　<a href="$base/kyoto/inputs/phits-feedback/lead.inp#L4-L8">输入</a>写了 <code>istdev = -1</code>，<a href="$base/kyoto/observations/phits-feedback.json#L840-L879">读回</a>却是 <code>istdev=1</code>，且仅一批。还原用作分母的全部初级粒子数，仍无法据此得到逐历史方差。</li>
+<li><strong>full_parameter_echo</strong>　<a href="$base/kyoto/observations/phits-feedback.json#L600-L638">输出摘录</a>缺少模型选择参数。其值应保留为未知，不能因未打印就填成零。</li>
+</ul>
+<p><a href="$base/kyoto/observations/phits-raw.json#L840-L879">按日志修订版</a>也保留了这两项缺失。<a href="$base/kyoto/examples.json">四份京都记录</a>均未单独绑定模型声明。</p>
+<h2 id="declaration">只需更正声明的情形</h2>
+<p>在另一份薄铁靶算例 Fe-M01 中，Geant4 质子产生截断的声明从 <a href="$base/records/Fe-M01-r1.json#L191-L206">0.1 mm</a> 改为 <a href="$base/records/Fe-M01-r2.json#L191-L206">0 mm</a>。实际值始终是 0 mm。若只有说明写错，应保留已符合要求的原生输入。</p>

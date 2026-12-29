@@ -1,0 +1,175 @@
+:root{--ink:#102e35;--accent:#006b62;--muted:#455e63;--edge:#c8d8d7;--paper:#f8faf8;--teal:#80ebd7;--gold:#ffd080}
+*{box-sizing:border-box}
+html{scroll-padding:1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.58 "Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #dc7829;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(90%,74rem);margin:auto}
+header,footer,nav,.brand,.actions{display:flex;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between;gap:1rem}
+header{min-height:5rem;border-bottom:1px solid var(--edge);padding:1rem 0}
+nav{gap:clamp(1rem,3vw,2.25rem)}
+nav a,.brand{color:var(--ink);font-size:.96rem;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{gap:.6rem;font-weight:700;font-size:1.18rem;letter-spacing:-.04em}
+.brand svg{width:2.45rem;height:1.8rem}
+.intro,.study{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(2.25rem,5vw,5rem)}
+.intro{padding:clamp(3.3rem,6vw,5.6rem) 0}
+.intro>*,.study>*{min-width:0}
+.label{font:600 .84rem/1.45 "Segoe UI",Arial,sans-serif;color:var(--accent);letter-spacing:.105em;text-transform:uppercase}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.03;letter-spacing:-.055em}
+h1{font-size:clamp(4.9rem,8.3vw,7.7rem);margin:.6rem 0 1.15rem}
+.lead{font-size:clamp(1.25rem,1.68vw,1.55rem);line-height:1.38;letter-spacing:-.025em;font-weight:550;max-width:33rem}
+.blurb{color:var(--muted);margin-top:1rem;max-width:32rem}
+.actions{margin-top:1.65rem;gap:1rem 1.5rem;font-size:1rem;font-weight:600}
+.primary{display:inline-block;color:white;background:var(--accent);text-decoration:none;padding:.8rem 1.2rem;border-radius:5px}
+.primary:hover{background:#00544f}
+.plot{background:#092f36;color:#effffb;padding:clamp(1.2rem,2.8vw,2.3rem);border-radius:12px}
+.plot .label,.plot a{color:var(--teal)}
+.unit{text-transform:none;letter-spacing:.02em}
+.plot h2{font:550 clamp(1.33rem,2.08vw,1.85rem)/1.23 "Segoe UI",Arial,sans-serif;letter-spacing:-.025em;margin:.55rem 0}
+.small{font-size:.94rem;line-height:1.5;color:#c0d8da}
+.graph{margin:1.35rem 0 1rem;font-variant-numeric:tabular-nums}
+.sample{display:grid;grid-template-columns:6.4rem 1fr 3.3rem;gap:.55rem;align-items:center;font-weight:600;font-size:1rem}
+.sample>span:last-child{text-align:right}
+.sample.labels{font-size:.84rem;font-weight:500;color:#c0d8da;line-height:1.24;margin-bottom:.55rem}
+.scale{position:relative;height:2.48rem;display:block;background:linear-gradient(to right,transparent calc(50% - .5px),#ffffff30 calc(50% - .5px),#ffffff30 calc(50% + .5px),transparent calc(50% + .5px)) 0 0/20% 100%}
+.scale:before{content:"";height:1px;background:#f1ffff32;position:absolute;top:50%;left:0;right:0}
+.scale i{color:var(--teal);position:absolute;top:50%;transform:translateY(-50%);height:11px;border-left:1.6px solid;border-right:1.6px solid}
+.scale i:before,.scale i:after{position:absolute;content:"";top:50%;left:50%;transform:translate(-50%,-50%);background:currentColor}
+.scale i:before{height:2px;width:100%}
+.scale i:after{width:9px;height:9px;border-radius:50%}
+.default,.default .scale i{color:var(--gold)}
+.ticks{display:flex;align-items:center;justify-content:space-around;font-size:.81rem;color:#c0d8da}
+.ticks span{width:20%;text-align:center}
+.plot figcaption{font-size:.94rem;line-height:1.5;padding-top:1rem;border-top:1px solid #4a6d71}
+.plot figcaption a{display:inline-block}
+.sr{position:absolute;overflow:hidden;clip-path:inset(100%);width:1px;height:1px}
+.study{padding:3.3rem 0;border-top:1px solid var(--edge);align-items:start}
+.study h2,#replay h2{font-size:clamp(2.1rem,3.3vw,3.25rem);margin:.75rem 0 1rem;max-width:31rem;letter-spacing:-.04em}
+.study p+p{margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.35;text-align:left}
+th,td{padding:1rem .35rem;border-bottom:1px solid var(--edge)}
+th{font-size:.91rem;color:var(--muted);font-weight:600}
+td:nth-child(n+2){font-weight:600;color:var(--accent)}
+td.open{color:#94420e}
+caption{text-align:left;font-size:.95rem;font-weight:600;padding:.1rem .35rem .3rem}
+#replay{border-top:1px solid var(--edge);padding:3rem 0;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(2.25rem,5vw,5rem)}
+#replay h2{margin-top:0}
+#replay>div{min-width:0}
+pre{font:1rem/1.55 Consolas,"Courier New",monospace;background:#e2eeeb;padding:1.15rem 1rem;color:#0b4b47;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--accent);margin:0 0 1rem;user-select:all}
+details{padding:1.35rem 0;border-top:1px solid var(--edge)}
+.sources{font-size:.94rem;color:var(--muted)}
+.sources p{max-width:80ch;margin:1rem 0 0}
+summary{color:var(--accent);cursor:pointer;font-weight:600}
+footer{align-items:flex-start;padding:1.6rem 0 2.75rem;border-top:1px solid var(--edge);font-size:.94rem;color:var(--muted)}
+@media(max-width:59rem){
+  .wrap{width:min(90%,40rem)}
+  .intro,.study,#replay{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .study,#replay{padding:2.4rem 0}
+  .intro{padding:2.9rem 0}
+  .lead,.blurb{max-width:none}
+  .plot{padding:1.7rem}
+}
+@media(max-width:32rem){
+  header{min-height:4rem;gap:.7rem}
+  nav{gap:.85rem}
+  nav a{font-size:.89rem}
+  nav{width:100%;justify-content:space-between}
+  h1{font-size:clamp(4rem,20vw,5.6rem)}
+  .plot{padding:1.15rem}
+  .sample{grid-template-columns:4.45rem minmax(0,1fr) 2.7rem;gap:.35rem;font-size:.94rem}
+  .sample.labels{font-size:.82rem}
+  .sample.labels>span:first-child{max-width:4rem}
+  .scale i:after{width:7px;height:7px}
+  .ticks{font-size:.78rem}
+  th,td{padding:.78rem .25rem}
+  th{font-size:.85rem}
+  table{font-size:.93rem}
+  .actions{gap:1rem;font-size:.95rem}
+}
+
+/* Case index and technical notes */
+[hidden]{display:none!important}
+main{overflow-wrap:anywhere}
+#zh{margin:0 0 2rem;font-size:.94rem}
+.cases{margin:0;padding:0;list-style:none}
+.cases li+li{border-top:1px solid var(--edge)}
+.cases a{display:block;text-decoration:none;padding:1.1rem 0}
+.cases li:first-child a{padding-top:0}
+.cases li:last-child a{padding-bottom:0}
+.cases a span{display:block;font-size:.87rem;font-weight:600;margin-bottom:.2rem}
+.cases strong{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.25 Georgia,serif;color:var(--ink);letter-spacing:-.025em}
+.cases a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.article{max-width:46rem;margin:clamp(3rem,6vw,5.6rem) auto 0;line-height:1.68}
+.article h1{font-size:clamp(2.35rem,5vw,4rem);letter-spacing:-.045em;margin:.8rem 0 1.35rem;line-height:1.07;text-wrap:balance}
+.article .lead{font-size:clamp(1.18rem,2vw,1.4rem);font-weight:400;max-width:none;color:var(--muted);line-height:1.5;letter-spacing:-.012em}
+.article h2:not(.plot h2){font-size:clamp(1.68rem,3vw,2.25rem);letter-spacing:-.035em;margin:2.35rem 0 1rem;line-height:1.14}
+.article p+p,.article li+li{margin-top:1rem}
+.article ul{padding-left:1.2em}
+.article pre{margin:1.5rem 0}
+.article code{font-family:Consolas,"Courier New",monospace;font-size:.94em}
+.article p code,.article li code,dd code{background:#e2eeeb;padding:.06em .18em}
+.note{color:var(--muted);font-size:.93rem}
+.related{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--edge);padding:1.6rem 0;margin-top:3.5rem;font-weight:600;font-size:1rem}
+.article .plot{margin:1.8rem 0}
+dt{font-weight:600;color:var(--accent);margin-top:1rem}
+dd{margin:.25rem 0 0}
+:lang(zh) :is(.article h1,h2,.cases strong,.lead){letter-spacing:0;line-height:1.4}
+:lang(zh) .article h1{font-size:clamp(2rem,4vw,3.2rem)}
+:lang(zh) .article{line-height:1.85}
+:lang(zh) .cases strong{font-family:"Songti SC","STSong",serif}
+:lang(zh) .label{letter-spacing:.05em}
+
+/* Data explorer */
+.data{max-width:51rem}
+#reference{margin-top:1.6rem;font-size:.95rem;padding:.9rem 0;border-bottom:1px solid var(--edge)}
+#reference pre{margin:1rem 0 0}
+#explorer h2{text-wrap:balance}
+#filters{display:grid;grid-template-columns:1fr 1.4fr 1.65fr;gap:1rem;margin:1.8rem 0 0}
+#filters label{font-size:.93rem;font-weight:600;min-width:0;color:var(--muted)}
+select{display:block;background:white;color:var(--ink);font:1rem/1.3 "Segoe UI",Arial,sans-serif;width:100%;padding:.65rem .5rem;border:1px solid #8aa9a4;border-radius:5px;margin-top:.28rem;min-height:2.75rem}
+#explorer .sample{grid-template-columns:6rem 1fr 8.5rem}
+#explorer .sample a{color:inherit}
+#explorer .sample a:hover{color:white}
+#explorer h2{font-size:clamp(1.15rem,2vw,1.55rem)}
+@media(max-width:44rem){
+  #filters{grid-template-columns:1fr 1.6fr;gap:.7rem}
+  #filters label:last-child{grid-column:1/-1}
+  #explorer .sample{grid-template-columns:4.4rem minmax(0,1fr) 5rem;gap:.35rem;line-height:1.3}
+  #explorer .sample .unc{display:block;font-size:.85rem}
+  #explorer .scale{height:3.1rem}
+  .article pre{font-size:.9rem}
+}
+@media(max-width:26rem){
+  #filters{grid-template-columns:1fr}
+  .plot .ticks{font-size:.7rem}
+  #explorer .ticks span:nth-child(even){visibility:hidden}
+  #explorer .sample{grid-template-columns:3.85rem minmax(0,1fr) 4.25rem;font-size:.87rem}
+  #explorer .sample.labels{font-size:.77rem}
+  #explorer .sample.labels>span:first-child{letter-spacing:-.03em}
+  #explorer .sample .unc{font-size:.78rem}
+  #explorer{padding:1rem}
+}
+
+[hidden]{display:none!important}
+.skip{position:absolute;left:1rem;top:1rem;padding:.7rem 1rem;background:white;z-index:1}
+.skip:not(:focus){clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.citations{border-top:1px solid var(--edge);padding:2.2rem 0}
+.citations h2{font-size:clamp(1.8rem,2.5vw,2.4rem);letter-spacing:-.035em;margin-bottom:1rem}
+.citations p{margin:.55rem 0;color:var(--muted);overflow-wrap:anywhere}
+.citations strong{color:var(--ink)}
+.intervals{margin-top:1.5rem;font-size:.96rem;border-bottom:1px solid var(--edge)}
+.intervals table{margin-top:1rem;font-variant-numeric:tabular-nums}
+.intervals :is(th,td){padding:.52rem .25rem}
+.intervals tr :not(:first-child){text-align:right}
+#zh{margin:0 0 1.6rem}
+@media print{
+  header,nav,.skip,.actions,.related,#filters,#reference,#zh{display:none}
+  .wrap,.article{max-width:none;width:100%;margin:0}
+  .plot{print-color-adjust:exact;break-inside:avoid}
+  body{font-size:11pt}
+  h1,h2,h3{break-after:avoid}
+}

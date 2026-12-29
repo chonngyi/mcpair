@@ -1,0 +1,16 @@
+Geant4 and FLUKA comparison at nearly equal neutron yields
+Compare 800 MeV proton simulations on thin iron. A yield ratio near one conceals opposite clustering settings in Geant4 and FLUKA.
+Thin iron · Physics settings
+<p class="lead">In the default pair the Geant4 / FLUKA free-neutron yield ratio was 1.022 ± 0.022. Geant4 clustering was on and FLUKA coalescence was off.</p>
+<h2 id="observable">A shared scoring definition</h2>
+<p>The comparison counts free neutrons leaving thin natural iron per incident 800 MeV proton over 4π and [35.18064, 107.29429) MeV. All intervals below show ±2 Monte Carlo standard errors.</p>
+<figure class="plot">
+<p class="small">Geant4 11.4.3 / CERN FLUKA 4-5.2</p>
+$graph
+<figcaption>Switch order follows the ratio. <a href="$csv#L1-L9">CSV rows</a> · <a href="iron-data.html">Change the window</a></figcaption>
+</figure>
+<h2 id="selection">Choosing a reference before transport</h2>
+<p>Read the settings first. The <a href="$base/records/Fe-M01-r2.json#L47-L70">Fe-M01 record</a> shows both switches on. The <a href="$base/records/formal-transport-plan.json#L14-L25">production plan</a> therefore selected 1.315 ± 0.029. Choosing the reference closest to unity would have picked the wrong pair.</p>
+<p>INCL++ clustering and PEANUT coalescence describe different implementations. Changing just one switch within a code measures its response in that configuration. The ratio between codes also reflects other settings and models.</p>
+<h2 id="counting">A different neutron count</h2>
+<p>Keep the default histories and also count the neutrons bound in the scored light ions. The ratio becomes <a href="iron-data.html#4pi/middle/N_total">1.341 ± 0.029</a>. This change comes from redefining the observable. Keep it separate from changing a physics switch.</p>

@@ -1,0 +1,6 @@
+TY  - DATA
+TI  - MCPair: Geant4 / FLUKA neutron yield ratios for 800 MeV protons on iron
+AU  - Zhang, Shiyang
+UR  - https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv
+N1  - Simulation dataset four-cells.csv, Git revision cceceb2de210704d933d10015a83657559549d2e. CC BY 4.0.
+ER  -

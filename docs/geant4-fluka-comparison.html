@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geant4 and FLUKA comparison at nearly equal neutron yields | MCPair</title>
+  <meta name="description" content="Compare 800 MeV proton simulations on thin iron. A yield ratio near one conceals opposite clustering settings in Geant4 and FLUKA.">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/geant4-fluka-comparison.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="Geant4 and FLUKA comparison at nearly equal neutron yields | MCPair">
+  <meta property="og:description" content="Compare 800 MeV proton simulations on thin iron. A yield ratio near one conceals opposite clustering settings in Geant4 and FLUKA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · Monte Carlo input verification and scoring">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "Geant4 and FLUKA comparison at nearly equal neutron yields",
+  "description": "Compare 800 MeV proton simulations on thin iron. A yield ratio near one conceals opposite clustering settings in Geant4 and FLUKA.",
+  "url": "https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "Geant4 and FLUKA comparison at nearly equal neutron yields",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv#L1-L9",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L47-L70",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/formal-transport-plan.json#L14-L25"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · Home"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="Main">
+      <a href="./#cases">Cases</a><a href="iron-data.html">Data</a>
+      <a href="checklist.html">Checklist</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="zh/geant4-fluka-comparison.html" lang="zh" hreflang="zh">中文</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">Thin iron · Physics settings</p>
+<h1>Geant4 and FLUKA comparison at nearly equal neutron yields</h1>
+<p class="lead">In the default pair the Geant4 / FLUKA free-neutron yield ratio was 1.022 ± 0.022. Geant4 clustering was on and FLUKA coalescence was off.</p>
+<h2 id="observable">A shared scoring definition</h2>
+<p>The comparison counts free neutrons leaving thin natural iron per incident 800 MeV proton over 4π and [35.18064, 107.29429) MeV. All intervals below show ±2 Monte Carlo standard errors.</p>
+<figure class="plot">
+<p class="small">Geant4 11.4.3 / CERN FLUKA 4-5.2</p>
+<div class="graph"><div class="sample labels"><span>Clustering</span><span>Yield ratio ± 2 MCSE</span><span>Ratio</span></div>
+<div class="sample default"><span>On / Off</span><span class="scale" aria-hidden="true"><i style="left:9.9140%;width:4.4938%"></i></span><span>1.022<span class="sr"> ± 0.022</span></span></div>
+<div class="sample"><span>On / On</span><span class="scale" aria-hidden="true"><i style="left:38.6028%;width:5.7444%"></i></span><span>1.315<span class="sr"> ± 0.029</span></span></div>
+<div class="sample"><span>Off / Off</span><span class="scale" aria-hidden="true"><i style="left:43.1371%;width:5.7574%"></i></span><span>1.360<span class="sr"> ± 0.029</span></span></div>
+<div class="sample"><span>Off / On</span><span class="scale" aria-hidden="true"><i style="left:81.3664%;width:7.3556%"></i></span><span>1.750<span class="sr"> ± 0.037</span></span></div>
+<div class="sample" aria-hidden="true"><span></span><span class="ticks"><span>1.0</span><span>1.2</span><span>1.4</span><span>1.6</span><span>1.8</span></span><span></span></div></div>
+<figcaption>Switch order follows the ratio. <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv#L1-L9">CSV rows</a> · <a href="iron-data.html">Change the window</a></figcaption>
+</figure>
+<h2 id="selection">Choosing a reference before transport</h2>
+<p>Read the settings first. The <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L47-L70">Fe-M01 record</a> shows both switches on. The <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/formal-transport-plan.json#L14-L25">production plan</a> therefore selected 1.315 ± 0.029. Choosing the reference closest to unity would have picked the wrong pair.</p>
+<p>INCL++ clustering and PEANUT coalescence describe different implementations. Changing just one switch within a code measures its response in that configuration. The ratio between codes also reflects other settings and models.</p>
+<h2 id="counting">A different neutron count</h2>
+<p>Keep the default histories and also count the neutrons bound in the scored light ions. The ratio becomes <a href="iron-data.html#4pi/middle/N_total">1.341 ± 0.029</a>. This change comes from redefining the observable. Keep it separate from changing a physics switch.</p>
+<div class="related"><a href="./#cases">All cases</a>
+<a href="checklist.html">Case checklist</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>Transport codes and references</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · Original text, figures and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">Cite</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">Licenses and exclusions</a></span></footer>
+</div>
+</body>
+</html>

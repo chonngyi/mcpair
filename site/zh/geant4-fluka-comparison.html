@@ -1,0 +1,16 @@
+Geant4 与 FLUKA 中子产额接近时的设置差异
+800 MeV 质子打薄铁靶时，Geant4 与 FLUKA 默认组合的自由中子产额比接近 1，团簇开关却相反。通过四种组合选择比较基准。
+薄铁靶 · 物理设置
+<p class="lead">默认组合下，Geant4 与 FLUKA 的自由中子产额比为 1.022 ± 0.022。Geant4 开启了团簇形成，FLUKA 关闭了聚并。</p>
+<h2 id="observable">同一套中子计数定义</h2>
+<p>800 MeV 质子入射薄天然铁靶，统计每个入射质子在 4π、[35.18064, 107.29429) MeV 范围内的出靶自由中子产额。下列误差均为 ±2 倍蒙卡标准误。</p>
+<figure class="plot">
+<p class="small">Geant4 11.4.3 / CERN FLUKA 4-5.2</p>
+$graph
+<figcaption>开关顺序与产额比相同。<a href="$csv#L1-L9">CSV 原始行</a> · <a href="iron-data.html">更换能角区间</a></figcaption>
+</figure>
+<h2 id="selection">在正式输运前选择参考值</h2>
+<p>先看读回。<a href="$base/records/Fe-M01-r2.json#L47-L70">Fe-M01 记录</a>显示两侧均开启，因此<a href="$base/records/formal-transport-plan.json#L14-L25">正式计算方案</a>预先选定的参考值是 1.315 ± 0.029。若选最接近 1 的比值，就会选错组合。</p>
+<p>INCL++ 的团簇形成与 PEANUT 的聚并有不同的微观实现。在同一程序内只改一个开关，能读出该配置下的响应。跨程序比值还包含其他设置和模型差异。</p>
+<h2 id="counting">改变中子的计数口径</h2>
+<p>保留默认组合的同一批历史，再计入所统计轻离子中束缚的中子，比值变为 <a href="iron-data.html#4pi/middle/N_total">1.341 ± 0.029</a>。这一次变的是观测量定义，应与改变物理开关分开解释。</p>

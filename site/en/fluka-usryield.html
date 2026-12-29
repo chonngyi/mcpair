@@ -1,0 +1,15 @@
+FLUKA USRYIELD cross section versus neutron yield
+A CERN FLUKA 4-5.2 output shows user normalization 1 and an adopted cross section of 20.534 mb. Trace the observable, scoring cards and per-primary conversion.
+FLUKA · Scoring
+<p class="lead">A user normalization of one can coexist with a cross-section tally. Check the requested observable and the adopted cross section together.</p>
+<h2 id="output">A clean run with the wrong quantity</h2>
+<p>The 800 MeV thin-iron input passed 13 physics checks. In the <a href="$base/records/early-Fe-scoring.json#L85-L129">CERN FLUKA 4-5.2 record for detector N01A1</a>, the user normalization is 1 and the adopted cross section is 20.534 mb.</p>
+<p>The <a href="$base/records/early-Fe-scoring.json#L274-L339">S05 and S06 records</a> identify d²σ/(dE dΩ) as the scored quantity. The Geant4 side counted d²N/(dE dΩ) per primary. Converting the energy unit alone leaves these two quantities different.</p>
+<h2 id="repair">Card and readback checks</h2>
+<p>The original card used <code>ixa=1</code> and unit <code>−21</code>. The revision selected yield mode (<code>ixa=3</code>) and formatted output (<code>+21</code>). Check both cards including the angular convention. The sign of the output unit alone does not select the observable.</p>
+<p>The first edit stopped at a <a href="$base/records/early-Fe-scoring.json#L395-L424">geometry header error</a>. Only after that repair did the <a href="$base/records/early-Fe-scoring.json#L437-L535">native output</a> confirm a nominal 1 mb factor. The <a href="$base/records/early-Fe-scoring.json#L782-L840">rechecked scoring record</a> identifies per-primary yield on both sides.</p>
+<h2 id="bin">One bin in a separate production run</h2>
+<p>In <a href="$repo/blob/$version/verification.json#L12-L41">Fe-M01, stream f00</a>, the first bin spans 35.18064–41.25585 MeV and 0–45°. The output density already includes the primary normalization. Multiply by 0.001 to convert per GeV to per MeV, then integrate over the bin.</p>
+<pre><code>0.0076027 × 0.001 × (41.25585 − 35.18064)
+× 2π(1 − cos 45°) ≈ 8.50 × 10⁻⁵</code></pre>
+<p>This is one bin’s contribution per incident proton. <a href="energy-angle-covariance.html">Combine bins and estimate the uncertainty</a>.</p>

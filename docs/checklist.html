@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Carlo input and scoring checklist | MCPair</title>
+  <meta name="description" content="Trace three archived checks from a verdict to a native field. Compare a FLUKA tally repair, a Geant4 declaration correction and two incomplete PHITS revisions.">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/checklist.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/checklist.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/checklist.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/checklist.html">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="Monte Carlo input and scoring checklist | MCPair">
+  <meta property="og:description" content="Trace three archived checks from a verdict to a native field. Compare a FLUKA tally repair, a Geant4 declaration correction and two incomplete PHITS revisions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/checklist.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · Monte Carlo input verification and scoring">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "Monte Carlo input and scoring checklist",
+  "description": "Trace three archived checks from a verdict to a native field. Compare a FLUKA tally repair, a Geant4 declaration correction and two incomplete PHITS revisions.",
+  "url": "https://chonngyi.github.io/mcpair/checklist.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "Monte Carlo input and scoring checklist",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/README.md",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r1.json#L191-L206",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L191-L206",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/settings-source/checklist.json"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · Home"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="Main">
+      <a href="./#cases">Cases</a><a href="iron-data.html">Data</a>
+      <a href="checklist.html">Checklist</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="zh/checklist.html" lang="zh" hreflang="zh">中文</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">Evidence guide · Archived cases</p>
+<h1>Monte Carlo input and scoring checklist</h1>
+<p class="lead">Which part changed between revisions? The three records below point to a scoring card, a declaration and two missing outputs.</p>
+<div class="actions"><a class="primary" href="checklist.md" download>Download case notes · Markdown</a><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/settings-source/checklist.json">Thin-target checklist</a></div>
+<h2 id="quantity">FLUKA · Scored quantity</h2>
+<p>In <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339">S05 and S06</a>, the early iron tally gives a cross section. Compare <code>ixa</code> with the adopted factor in the <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535">repaired run</a>. User normalization stayed at one. <a href="fluka-usryield.html">Follow the card edits</a>.</p>
+<h2 id="cut">Geant4 · Declaration and effective cut</h2>
+<p>Find P26 in Fe-M01. Compare <code>answer</code> with <code>effective</code> in <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r1.json#L191-L206">round 1</a> and <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L191-L206">round 2</a>. The declaration changed from 0.1 to 0 mm. The effective proton cut stayed at 0 mm.</p>
+<h2 id="outputs">PHITS · Reproduced conflicts</h2>
+<pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+<p>From the repository root, compare <code>scoring</code> and <code>requested_task</code> in <code>phits-raw</code> and <code>phits-feedback</code>. Exit 0 confirms reproduction of the archived conflicts. <a href="llm-input-review.html">Locate the two missing outputs</a>.</p>
+<p class="note">The <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/README.md">Kyoto manifest</a> covers the distributed copies. The PHITS installation path was replaced in those copies. The input hashes in the observations identify the executed originals.</p>
+<div class="related"><a href="./#cases">All cases</a>
+<a href="iron-data.html">Iron dataset</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>Transport codes and references</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · Original text, figures and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">Cite</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">Licenses and exclusions</a></span></footer>
+</div>
+</body>
+</html>

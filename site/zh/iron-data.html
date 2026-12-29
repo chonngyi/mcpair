@@ -1,0 +1,34 @@
+800 MeV 质子入射薄铁靶的 Geant4 / FLUKA 中子产额比
+按极角、每核子动能、中子计数口径和团簇开关浏览薄天然铁靶的 400 行模拟产额比。提供原始 CSV、蒙卡标准误与数据引用信息。
+数据集 · 薄天然铁靶
+<p id="dataset" class="lead">四种开关组合、五种角区选择、十种能区选择与两种中子计数口径，共 400 行产额比。分子为 Geant4 11.4.3，分母为 CERN FLUKA 4-5.2。</p>
+<noscript><p>静态图显示 4π 自由中子窗口，其余选择见 CSV。</p></noscript>
+<form id="filters" hidden>
+<label>极角<select id="region">$regions</select></label>
+<label>动能（MeV/核子）<select id="band">$bands</select></label>
+<label>中子计数<select id="metric"><option value="n">自由中子</option><option value="N_total">自由中子及轻离子内束缚中子</option></select></label>
+</form>
+<figure class="plot" id="explorer">
+<p class="label">产额比 · Geant4 / FLUKA</p>
+<h2 id="selection" aria-live="polite">4π · 35.18064–107.29429 MeV/核子 · 自由中子</h2>
+$graph
+<figcaption>金色为默认组合。开关顺序为 Geant4 团簇形成 / FLUKA 聚并。点击数值查看原始行。MCSE 表示蒙卡标准误。横轴随选择调整。</figcaption>
+</figure>
+<div class="actions"><a class="primary" href="$download">原始 CSV · 400 行</a><a id="share" href="#4pi/middle/n" hidden>当前选择的链接</a><a href="#cite">引用数据</a></div>
+<details id="reference" hidden><summary>当前选择对应的 CSV 行号与设置</summary><pre></pre></details>
+<details class="intervals"><summary>CSV 能区索引与边界</summary>
+<table><caption>左闭右开，单位为 MeV/核子</caption>
+<thead><tr><th scope="col">band</th><th scope="col">下界</th><th scope="col">上界</th></tr></thead>
+<tbody>$bandrows</tbody></table></details>
+<h2 id="fields">数据字段</h2>
+<dl>
+<dt>G4 / FLUKA</dt><dd><code>g4-default</code> 开启团簇形成，<code>g4-cluster-off</code> 关闭。<code>fluka-default</code> 关闭聚并，<code>fluka-coalesce</code> 开启。<a href="geant4-fluka-comparison.html">解读四种组合</a>。</dd>
+<dt>region / band</dt><dd>4π 合并四个 45° 极角区，末区含 180°。九个能箱（<code>bin0</code> 至 <code>bin8</code>）覆盖 [15, 200) MeV/核子，<code>middle</code> 合并第 1–7 号箱。能量区间左闭右开。<a href="$base/experiments/cluster-accounting/common.py#L7-L27">边界与离子清单</a>。</dd>
+<dt>metric</dt><dd><code>n</code> 只计自由中子。<code>N_total</code> 另按每个计入的轻离子（2 ≤ A ≤ 8）加上 A − Z 个中子，按每核子动能归箱。两种口径均先统计每初级出靶产额，再取比值。</dd>
+<dt>value / mc_se</dt><dd>两侧平均产额之比及其蒙卡标准误，均无量纲。<code>low2se</code> 和 <code>high2se</code> 为比值减、加两倍标准误。全部行的 <code>status</code> 均为 <code>computed</code>。由于窗口重叠且共用运行结果，各行并不独立。<a href="energy-angle-covariance.html">不确定度算法</a>。</dd>
+</dl>
+<h2 id="cite">数据引用</h2>
+<p>Shiyang Zhang，MCPair，<a href="$csv">four-cells.csv</a>，薄铁靶模拟产额比。<a href="$repo/tree/$version">版本 $version</a>。<a href="$cc">CC BY 4.0</a>。引用时请列出五个选择字段，注明所做修改。</p>
+<p><a href="${root}four-cells.bib" download>BibTeX</a> · <a href="${root}four-cells.ris" download>RIS</a> · <a href="./#cite">引用 MCPair 软件</a></p>
+<p class="note">SHA-256 · <code>$digest</code></p>
+<p><a href="$study/presentation-20261114/yields.csv">各配置产额</a> · <a href="$study/analyze.py">分析源码</a> · <a href="$base/MANIFEST.json#L25-L28">文件清单</a> · <a href="$repo#offline-reproduction">离线复算</a></p>

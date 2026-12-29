@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLUKA USRYIELD cross section versus neutron yield | MCPair</title>
+  <meta name="description" content="A CERN FLUKA 4-5.2 output shows user normalization 1 and an adopted cross section of 20.534 mb. Trace the observable, scoring cards and per-primary conversion.">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/fluka-usryield.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/fluka-usryield.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/fluka-usryield.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/fluka-usryield.html">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="FLUKA USRYIELD cross section versus neutron yield | MCPair">
+  <meta property="og:description" content="A CERN FLUKA 4-5.2 output shows user normalization 1 and an adopted cross section of 20.534 mb. Trace the observable, scoring cards and per-primary conversion.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/fluka-usryield.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · Monte Carlo input verification and scoring">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "FLUKA USRYIELD cross section versus neutron yield",
+  "description": "A CERN FLUKA 4-5.2 output shows user normalization 1 and an adopted cross section of 20.534 mb. Trace the observable, scoring cards and per-primary conversion.",
+  "url": "https://chonngyi.github.io/mcpair/fluka-usryield.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "FLUKA USRYIELD cross section versus neutron yield",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L395-L424",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L782-L840",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L85-L129"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · Home"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="Main">
+      <a href="./#cases">Cases</a><a href="iron-data.html">Data</a>
+      <a href="checklist.html">Checklist</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="zh/fluka-usryield.html" lang="zh" hreflang="zh">中文</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">FLUKA · Scoring</p>
+<h1>FLUKA USRYIELD cross section versus neutron yield</h1>
+<p class="lead">A user normalization of one can coexist with a cross-section tally. Check the requested observable and the adopted cross section together.</p>
+<h2 id="output">A clean run with the wrong quantity</h2>
+<p>The 800 MeV thin-iron input passed 13 physics checks. In the <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L85-L129">CERN FLUKA 4-5.2 record for detector N01A1</a>, the user normalization is 1 and the adopted cross section is 20.534 mb.</p>
+<p>The <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339">S05 and S06 records</a> identify d²σ/(dE dΩ) as the scored quantity. The Geant4 side counted d²N/(dE dΩ) per primary. Converting the energy unit alone leaves these two quantities different.</p>
+<h2 id="repair">Card and readback checks</h2>
+<p>The original card used <code>ixa=1</code> and unit <code>−21</code>. The revision selected yield mode (<code>ixa=3</code>) and formatted output (<code>+21</code>). Check both cards including the angular convention. The sign of the output unit alone does not select the observable.</p>
+<p>The first edit stopped at a <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L395-L424">geometry header error</a>. Only after that repair did the <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535">native output</a> confirm a nominal 1 mb factor. The <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L782-L840">rechecked scoring record</a> identifies per-primary yield on both sides.</p>
+<h2 id="bin">One bin in a separate production run</h2>
+<p>In <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/verification.json#L12-L41">Fe-M01, stream f00</a>, the first bin spans 35.18064–41.25585 MeV and 0–45°. The output density already includes the primary normalization. Multiply by 0.001 to convert per GeV to per MeV, then integrate over the bin.</p>
+<pre><code>0.0076027 × 0.001 × (41.25585 − 35.18064)
+× 2π(1 − cos 45°) ≈ 8.50 × 10⁻⁵</code></pre>
+<p>This is one bin’s contribution per incident proton. <a href="energy-angle-covariance.html">Combine bins and estimate the uncertainty</a>.</p>
+<div class="related"><a href="./#cases">All cases</a>
+<a href="checklist.html">Case checklist</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>Transport codes and references</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · Original text, figures and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">Cite</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">Licenses and exclusions</a></span></footer>
+</div>
+</body>
+</html>

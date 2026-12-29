@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+$verification
+  <link rel="canonical" href="$url">
+  <link rel="alternate" hreflang="en" href="$en">
+  <link rel="alternate" hreflang="zh" href="$zh">
+  <link rel="alternate" hreflang="x-default" href="$en">
+  <link rel="icon" type="image/svg+xml" href="${root}mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="$url">
+  <meta property="og:image" content="${home_url}preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="$image_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="${root}style.css">
+  <script type="application/ld+json">
+$schema
+  </script>
+$scripts
+</head>
+<body>
+<a class="skip" href="#top">$skip</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · $home">$brand MCPair</a>
+    <nav aria-label="$nav">
+      <a href="./#cases">$cases</a><a href="iron-data.html">$data</a>
+      <a href="checklist.html">$guide</a><a href="$repo">GitHub</a>
+      <a href="$alt" lang="$other" hreflang="$other">$switch</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+$body
+  </main>
+  <details class="sources">
+    <summary>$credit</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · $materials <a href="$cc">CC BY 4.0</a></span>
+    <span><a href="./#cite">$cite</a> · <a href="$repo/blob/main/LICENSE">$license</a></span></footer>
+</div>
+</body>
+</html>

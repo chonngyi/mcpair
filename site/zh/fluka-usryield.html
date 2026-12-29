@@ -1,0 +1,15 @@
+FLUKA USRYIELD 的截面与中子产额
+FLUKA 用户归一因子为 1，采用的截面却为 20.534 mb。用薄铁靶算例核对 USRYIELD 计分模式、每初级产额和能量单位。
+FLUKA · 计分排错
+<p class="lead">用户归一因子为 1 时，USRYIELD 仍可能给出截面。要把计分模式、截面因子与所求物理量一起核对。</p>
+<h2 id="output">正常运行后的计分错误</h2>
+<p>800 MeV 质子入射薄铁靶的开发输入通过了 13 项物理核查。查看 CERN FLUKA 4-5.2 的<a href="$base/records/early-Fe-scoring.json#L85-L129">探测器 N01A1 记录</a>，用户归一因子为 1，实际采用的截面却为 20.534 mb。</p>
+<p><a href="$base/records/early-Fe-scoring.json#L274-L339">S05 和 S06 记录</a>显示，FLUKA 给出双微分截面 d²σ/(dE dΩ)。Geant4 统计的是每个入射质子的双微分产额 d²N/(dE dΩ)。单独换算能量单位无法消除这个差别。</p>
+<h2 id="repair">核对卡片与实际读回</h2>
+<p>原输入为 <code>ixa=1</code>、输出单元 <code>−21</code>，修订版选择产额模式 <code>ixa=3</code> 和格式化输出 <code>+21</code>。应核对两行卡片及角度约定，单看输出单元的正负无法判断计分量。</p>
+<p>第一次修改后，程序又因<a href="$base/records/early-Fe-scoring.json#L395-L424">几何头格式错误</a>停止。修复后才从<a href="$base/records/early-Fe-scoring.json#L437-L535">原生输出</a>读到 1 mb 的名义因子。<a href="$base/records/early-Fe-scoring.json#L782-L840">复核记录</a>确认两侧均为每初级产额。</p>
+<h2 id="bin">另一份正式计算中的单格换算</h2>
+<p><a href="$repo/blob/$version/verification.json#L12-L41">Fe-M01 的 f00 流</a>首格覆盖 35.18064–41.25585 MeV 和 0–45°。原值已按入射质子数归一。每 GeV 的密度乘 0.001 换成每 MeV，再对能量与立体角积分。</p>
+<pre><code>0.0076027 × 0.001 × (41.25585 − 35.18064)
+× 2π(1 − cos 45°) ≈ 8.50 × 10⁻⁵</code></pre>
+<p>这就是该格对每个入射质子中子产额的贡献。<a href="energy-angle-covariance.html">继续合并各格并估计不确定度</a>。</p>

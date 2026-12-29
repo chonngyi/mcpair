@@ -1,0 +1,14 @@
+Monte Carlo uncertainty across energy and angle bins
+Combine 28 correlated energy and angle bins. Reproduce the Geant4 thin-iron neutron yield and Monte Carlo standard error from archived means and a covariance matrix.
+Statistics · Bin covariance
+<p class="lead">Combine the bins inside each independent batch or stream first. Then estimate the uncertainty across batches or streams. A single history can contribute to more than one bin.</p>
+<h2 id="example">A 28-bin sum on thin iron</h2>
+<p>For 800 MeV protons, the 4π free-neutron window spans seven energy bins (1–7) and four polar regions. In the Geant4 default configuration, the table gives $mean neutrons per primary. Using all covariance terms gives an MCSE of <strong>$joint</strong>.</p>
+<p>Here C is the covariance matrix of the bin <em>means</em>. For a sum of integrated bins, add every element in the selected submatrix once and take the square root. The off-diagonal terms need not be positive in other problems.</p>
+<h2 id="reproduce">Recalculation in standard Python</h2>
+<p>Run from the repository root. The <a href="$study/results/g4-default-covariance.json">matrix</a> already includes division by the number of batches. Compare both outputs with <a href="$study/presentation-20261114/yields.csv#L2">the reported yield and MCSE</a>.</p>
+$projection
+<h2 id="units">From densities to ratios</h2>
+<p>For differential scores, first <a href="fluka-usryield.html#bin">integrate each bin</a>. The archived comparison uses 800 Geant4 batches and 40 FLUKA streams. With independent code runs, means G and F and variances of those means vG and vF, first-order propagation gives</p>
+<pre><code>Var(G/F) ≈ vG/F² + G² vF/F⁴</code></pre>
+<p>A shared history or reused denominator requires the corresponding covariance. Windows overlap in the <a href="iron-data.html">400-row dataset</a>. The plotted errors are pointwise simulation uncertainties. <a href="$study/analyze.py#L36-L62">Estimator</a> · <a href="$study/analyze.py#L120-L166">Projection</a></p>

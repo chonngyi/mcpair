@@ -1,0 +1,12 @@
+PHITS T-Cross axis error in a neutron spectrum
+PHITS 3.370 stopped before transport with an unknown axis in T-Cross. Compare axis = ang and axis = eng in the archived inputs for a beam-axis neutron spectrum.
+PHITS · Input diagnostic
+<p class="lead">For the archived PHITS 3.370 neutron spectrum, the <code>[T-Cross]</code> block for <code>rings.out</code> specified <code>axis = ang</code>. Both runnable revisions used <code>axis = eng</code> and retained the angular bins.</p>
+<p class="note"><a href="$base/kyoto/observations/phits-first.json#L95">PHITS diagnostic in the archive</a> · Stopped before transport</p>
+<h2 id="axis">The output axis and the polar axis</h2>
+<p>PHITS reported an unknown axis name and identified the tally type. There are two T-Cross blocks. Identify each by its output filename. The <code>crossings.out</code> block kept <code>axis = reg</code> in all three inputs. Compare the <a href="$base/kyoto/inputs/phits-first/lead.inp#L72-L99">initial rings tally</a> with the <a href="$base/kyoto/inputs/phits-raw/lead.inp#L69-L96">log revision</a> and <a href="$base/kyoto/inputs/phits-feedback/lead.inp#L77-L104">feedback revision</a>.</p>
+<p>In the revised rings tally, <code>eng</code> selects the energy axis. <code>output = a-curr</code> and <code>iangform = 3</code> retain angular current relative to the incident +z direction. The separate crossings tally changed too. This comparison establishes a working combination for this deck, without isolating a single edit.</p>
+<h2 id="rings">Six bins from five angular intervals</h2>
+<p>For 107 MeV protons on lead, retain only the rings 57.5–62.5°, 87.5–92.5° and 117.5–122.5°. The two intervening intervals are gaps. Pair each ring with [0.7, 2) and [2, 20) MeV at exit.</p>
+<p>Sum outward neutron crossing weights over both ends and the curved wall. Divide by all completed incident protons, including those with zero contribution, times ΔE and the full ring solid angle. The <a href="$base/kyoto/src/xcode_accept/artifact_kernel/exit_spectrum.py#L109-L117">probe scope</a> leaves exact-edge and exact 90° hits untested.</p>
+<p><a href="llm-input-review.html">Two missing outputs after the tally passed →</a></p>

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the MCPair software with the Git commit you used. For derived data, also identify the file and any modifications. See LICENSE for separate code and research material terms and third-party exclusions."
+type: software
+title: "MCPair"
+authors:
+  - family-names: Zhang
+    given-names: Shiyang
+repository-code: "https://github.com/chonngyi/mcpair"
+url: "https://chonngyi.github.io/mcpair/"
+abstract: "Offline replay of Monte Carlo input and scoring checks for archived Geant4, FLUKA and PHITS cases, with neutron yield comparisons for thin iron."
+keywords:
+  - Monte Carlo particle transport
+  - Geant4
+  - FLUKA
+  - PHITS
+  - cross-code comparison
+  - neutron yield
+  - scoring
+  - input verification

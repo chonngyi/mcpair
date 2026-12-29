@@ -1,0 +1,16 @@
+LLM-generated inputs after a successful PHITS run
+Replay a Geant4 and PHITS example where the scoring check passes but per-history variance and a full parameter echo are still missing.
+LLM review · Task completeness
+<p class="lead">Both revised PHITS 3.370 inputs produced the requested six-bin scoring definition. Neither delivered the requested per-history variance or the full parameter echo.</p>
+<h2 id="replay">A reproducible conflict</h2>
+<p>From the <a href="$repo">repository</a> root, use Python 3.10+ to replay the feedback revision against the same Geant4 reference as the <a href="phits-t-cross.html">initial failure</a>.</p>
+<pre><code>python3 -IB evidence/kyoto/verify.py --example phits-feedback --json</code></pre>
+<p>Expect exit <strong>1</strong>. Under <code>phits-feedback</code>, <code>scoring.verdict</code> is <code>pass</code>. The two entries under <code>requested_task.blockers</code> explain the conflict.</p>
+<h2 id="evidence">Requested and effective settings</h2>
+<ul>
+<li><strong>history_variance.</strong> The <a href="$base/kyoto/inputs/phits-feedback/lead.inp#L4-L8">input</a> specifies <code>istdev = -1</code>. The <a href="$base/kyoto/observations/phits-feedback.json#L840-L879">readback</a> reports effective <code>istdev=1</code> with one batch. Recovering all primaries for the denominator does not recover a variance estimate.</li>
+<li><strong>full_parameter_echo.</strong> The <a href="$base/kyoto/observations/phits-feedback.json#L600-L638">output extract</a> lacks model selectors. Leave their values unknown. A missing selector gives no evidence for a value of zero.</li>
+</ul>
+<p>The <a href="$base/kyoto/observations/phits-raw.json#L840-L879">log-only revision</a> also leaves both requirements open. The <a href="$base/kyoto/examples.json">four examples</a> carry no separate model declarations.</p>
+<h2 id="declaration">When to correct a declaration</h2>
+<p>In the separate thin-iron Fe-M01 case, the declared Geant4 proton production cut changed from <a href="$base/records/Fe-M01-r1.json#L191-L206">0.1 mm</a> to <a href="$base/records/Fe-M01-r2.json#L191-L206">0 mm</a>. The effective value was 0 mm throughout. Preserve the working deck when only its description needs correction.</p>

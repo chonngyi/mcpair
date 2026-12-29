@@ -1,0 +1,13 @@
+Monte Carlo input and scoring checklist
+Trace three archived checks from a verdict to a native field. Compare a FLUKA tally repair, a Geant4 declaration correction and two incomplete PHITS revisions.
+Evidence guide · Archived cases
+<p class="lead">Which part changed between revisions? The three records below point to a scoring card, a declaration and two missing outputs.</p>
+<div class="actions"><a class="primary" href="${root}checklist.md" download>Download case notes · Markdown</a><a href="$base/settings-source/checklist.json">Thin-target checklist</a></div>
+<h2 id="quantity">FLUKA · Scored quantity</h2>
+<p>In <a href="$base/records/early-Fe-scoring.json#L274-L339">S05 and S06</a>, the early iron tally gives a cross section. Compare <code>ixa</code> with the adopted factor in the <a href="$base/records/early-Fe-scoring.json#L437-L535">repaired run</a>. User normalization stayed at one. <a href="fluka-usryield.html">Follow the card edits</a>.</p>
+<h2 id="cut">Geant4 · Declaration and effective cut</h2>
+<p>Find P26 in Fe-M01. Compare <code>answer</code> with <code>effective</code> in <a href="$base/records/Fe-M01-r1.json#L191-L206">round 1</a> and <a href="$base/records/Fe-M01-r2.json#L191-L206">round 2</a>. The declaration changed from 0.1 to 0 mm. The effective proton cut stayed at 0 mm.</p>
+<h2 id="outputs">PHITS · Reproduced conflicts</h2>
+<pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+<p>From the repository root, compare <code>scoring</code> and <code>requested_task</code> in <code>phits-raw</code> and <code>phits-feedback</code>. Exit 0 confirms reproduction of the archived conflicts. <a href="llm-input-review.html">Locate the two missing outputs</a>.</p>
+<p class="note">The <a href="$base/kyoto/README.md">Kyoto manifest</a> covers the distributed copies. The PHITS installation path was replaced in those copies. The input hashes in the observations identify the executed originals.</p>

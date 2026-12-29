@@ -1,0 +1,13 @@
+<pre><code>python3 -IB - &lt;&lt;'PY'
+import json, math
+from pathlib import Path
+p = Path("evidence/experiments/lower-half-case/results")
+a = json.loads((p / "g4-default-covariance.json").read_bytes())
+bins = {f"bin{i}" for i in range(1, 8)}
+ix = [i for i, s in enumerate(a["labels"])
+      if s.endswith("|n") and s.split("|")[1] in bins]
+assert len(ix) == 28
+C = a["covariance"]
+print(sum(a["mean"][i] for i in ix))
+print(math.sqrt(sum(C[i][j] for i in ix for j in ix)))
+PY</code></pre>

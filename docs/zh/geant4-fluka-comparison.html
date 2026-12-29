@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geant4 与 FLUKA 中子产额接近时的设置差异 | MCPair</title>
+  <meta name="description" content="800 MeV 质子打薄铁靶时，Geant4 与 FLUKA 默认组合的自由中子产额比接近 1，团簇开关却相反。通过四种组合选择比较基准。">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/zh/geant4-fluka-comparison.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/geant4-fluka-comparison.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="Geant4 与 FLUKA 中子产额接近时的设置差异 | MCPair">
+  <meta property="og:description" content="800 MeV 质子打薄铁靶时，Geant4 与 FLUKA 默认组合的自由中子产额比接近 1，团簇开关却相反。通过四种组合选择比较基准。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/zh/geant4-fluka-comparison.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · 蒙卡输入核查与计分">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "Geant4 与 FLUKA 中子产额接近时的设置差异",
+  "description": "800 MeV 质子打薄铁靶时，Geant4 与 FLUKA 默认组合的自由中子产额比接近 1，团簇开关却相反。通过四种组合选择比较基准。",
+  "url": "https://chonngyi.github.io/mcpair/zh/geant4-fluka-comparison.html",
+  "inLanguage": "zh",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "Geant4 与 FLUKA 中子产额接近时的设置差异",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv#L1-L9",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L47-L70",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/formal-transport-plan.json#L14-L25"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">跳至正文</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · 首页"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="主导航">
+      <a href="./#cases">案例</a><a href="iron-data.html">数据</a>
+      <a href="checklist.html">核查清单</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="../geant4-fluka-comparison.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">薄铁靶 · 物理设置</p>
+<h1>Geant4 与 FLUKA 中子产额接近时的设置差异</h1>
+<p class="lead">默认组合下，Geant4 与 FLUKA 的自由中子产额比为 1.022 ± 0.022。Geant4 开启了团簇形成，FLUKA 关闭了聚并。</p>
+<h2 id="observable">同一套中子计数定义</h2>
+<p>800 MeV 质子入射薄天然铁靶，统计每个入射质子在 4π、[35.18064, 107.29429) MeV 范围内的出靶自由中子产额。下列误差均为 ±2 倍蒙卡标准误。</p>
+<figure class="plot">
+<p class="small">Geant4 11.4.3 / CERN FLUKA 4-5.2</p>
+<div class="graph"><div class="sample labels"><span>团簇开关</span><span>产额比 ± 2 MCSE</span><span>比值</span></div>
+<div class="sample default"><span>开 / 关</span><span class="scale" aria-hidden="true"><i style="left:9.9140%;width:4.4938%"></i></span><span>1.022<span class="sr"> ± 0.022</span></span></div>
+<div class="sample"><span>开 / 开</span><span class="scale" aria-hidden="true"><i style="left:38.6028%;width:5.7444%"></i></span><span>1.315<span class="sr"> ± 0.029</span></span></div>
+<div class="sample"><span>关 / 关</span><span class="scale" aria-hidden="true"><i style="left:43.1371%;width:5.7574%"></i></span><span>1.360<span class="sr"> ± 0.029</span></span></div>
+<div class="sample"><span>关 / 开</span><span class="scale" aria-hidden="true"><i style="left:81.3664%;width:7.3556%"></i></span><span>1.750<span class="sr"> ± 0.037</span></span></div>
+<div class="sample" aria-hidden="true"><span></span><span class="ticks"><span>1.0</span><span>1.2</span><span>1.4</span><span>1.6</span><span>1.8</span></span><span></span></div></div>
+<figcaption>开关顺序与产额比相同。<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv#L1-L9">CSV 原始行</a> · <a href="iron-data.html">更换能角区间</a></figcaption>
+</figure>
+<h2 id="selection">在正式输运前选择参考值</h2>
+<p>先看读回。<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/Fe-M01-r2.json#L47-L70">Fe-M01 记录</a>显示两侧均开启，因此<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/formal-transport-plan.json#L14-L25">正式计算方案</a>预先选定的参考值是 1.315 ± 0.029。若选最接近 1 的比值，就会选错组合。</p>
+<p>INCL++ 的团簇形成与 PEANUT 的聚并有不同的微观实现。在同一程序内只改一个开关，能读出该配置下的响应。跨程序比值还包含其他设置和模型差异。</p>
+<h2 id="counting">改变中子的计数口径</h2>
+<p>保留默认组合的同一批历史，再计入所统计轻离子中束缚的中子，比值变为 <a href="iron-data.html#4pi/middle/N_total">1.341 ± 0.029</a>。这一次变的是观测量定义，应与改变物理开关分开解释。</p>
+<div class="related"><a href="./#cases">案例目录</a>
+<a href="checklist.html">对照案例核查清单</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>输运程序与文献</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · 原创图文和数据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">引用</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">许可与第三方材料</a></span></footer>
+</div>
+</body>
+</html>

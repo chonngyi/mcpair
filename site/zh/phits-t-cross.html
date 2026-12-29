@@ -1,0 +1,12 @@
+PHITS T-Cross 计分轴报错与 ang、eng 的选择
+PHITS 3.370 在输运前无法识别 T-Cross 的计分轴。对照实际输入中的 axis = ang 和 axis = eng，核对束轴、角环和六个出靶谱计分区间。
+PHITS · 输入报错
+<p class="lead">PHITS 3.370 这份中子谱输入中，写入 <code>rings.out</code> 的 <code>[T-Cross]</code> 段使用了 <code>axis = ang</code>。两份能运行的修订版都改为 <code>axis = eng</code>，保留了角度分箱。</p>
+<p class="note"><a href="$base/kyoto/observations/phits-first.json#L95">查看存档中的 PHITS 诊断位置</a> · 输运开始前停止</p>
+<h2 id="axis">输出轴与极角参考轴</h2>
+<p>PHITS 无法识别轴名，报错给出了计分类型。同一输入里有两段 T-Cross，可按输出文件名区分。三版的 <code>crossings.out</code> 都用 <code>axis = reg</code>。比较角环计分的<a href="$base/kyoto/inputs/phits-first/lead.inp#L72-L99">初版</a>、<a href="$base/kyoto/inputs/phits-raw/lead.inp#L69-L96">按日志修订版</a>和<a href="$base/kyoto/inputs/phits-feedback/lead.inp#L77-L104">按反馈修订版</a>。</p>
+<p>修订后用 <code>eng</code> 选择能量轴，<code>output = a-curr</code> 和 <code>iangform = 3</code> 仍按入射束 +z 方向定义极角并统计角向流。另一段穿越计分也有改动。现有记录支持这组设置在本题可用，无法单独归因于一个字段。</p>
+<h2 id="rings">从五段角区中取六个能角格</h2>
+<p>107 MeV 质子入射铅靶时，只取 57.5–62.5°、87.5–92.5° 和 117.5–122.5° 三个角环，跳过中间两段间隔。每环再按出靶动能分成 [0.7, 2) 和 [2, 20) MeV。</p>
+<p>对两端面和圆柱侧面向外穿越的中子权重求和，再除以完成输运的入射质子总数、能宽与整环立体角的乘积。分母包括零贡献历史。<a href="$base/kyoto/src/xcode_accept/artifact_kernel/exit_spectrum.py#L109-L117">短程探测</a>未检验正好落在边界或 90° 的命中。</p>
+<p><a href="llm-input-review.html">计分通过后的两项缺失 →</a></p>

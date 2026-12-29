@@ -1,0 +1,57 @@
+Geant4、FLUKA 与 PHITS 蒙卡输入核查
+蒙特卡罗粒子输运跨程序比较。用真实输出排查 FLUKA USRYIELD、PHITS T-Cross 计分错误，比较中子产额，离线复核大模型生成的输入。
+蒙特卡罗粒子输运
+<section id="software" class="intro" aria-labelledby="project">
+  <div>
+    <p class="label">蒙特卡罗粒子输运</p>
+    <h1 id="project">MCPair</h1>
+    <p class="lead">核对 Geant4、FLUKA 和 PHITS 的设置与计分</p>
+    <p class="blurb">两套程序的中子产额接近，物理开关却可能不同。MCPair 用运行时读回核对大模型生成的蒙卡输入。这里可离线复核存档案例，查阅计分排错过程和原始数据。</p>
+    <div class="actions"><a class="primary" href="#cases">查阅案例</a><a href="#replay">离线复核</a></div>
+  </div>
+  <figure class="plot" aria-labelledby="chart">
+    <p class="label">800 <span class="unit">MeV</span> 质子入射薄铁靶</p>
+    <h2 id="chart">自由中子产额比</h2>
+    <p class="small">Geant4 / FLUKA · 35.18–107.29 MeV · 4π</p>
+    $graph
+    <figcaption>金色为默认组合，Geant4 开启团簇形成，FLUKA 关闭聚并。误差线表示 ±2 倍蒙卡标准误。<a href="iron-data.html">查看完整数据 →</a></figcaption>
+  </figure>
+</section>
+<section class="study" id="cases">
+  <div><p class="label">技术案例</p><h2>从输出追查计分问题</h2>
+  <p>从报错原文、计分量的单位或一组看似合理的结果出发，回到原始输入、程序读回和数据逐项核对。</p>
+  <p><a href="checklist.html">对照案例核查清单 →</a></p></div>
+  <ul class="cases">$cases</ul>
+</section>
+<section id="kyoto" class="study">
+  <div>
+    <p class="label">京都算例 · 107 <span class="unit">MeV</span> 质子入射铅靶</p>
+    <h2 id="case">两次 PHITS 修订</h2>
+    <p>两次修订都通过了六个能角区间的出靶中子谱计分核查。任务要求的逐历史方差和完整参数回显仍然缺失。</p>
+    <p><a href="phits-t-cross.html">初版报错</a> · <a href="llm-input-review.html">修订后的缺项</a></p>
+  </div>
+  <table>
+    <caption>各版输入分别与同一份 Geant4 参考输入配对</caption>
+    <thead><tr><th scope="col">输入</th><th scope="col">出靶谱</th><th scope="col">任务要求</th></tr></thead>
+    <tbody>
+      <tr><td>FLUKA</td><td>通过</td><td>通过</td></tr>
+      <tr><td>PHITS 初版</td><td class="open">冲突</td><td class="open">冲突</td></tr>
+      <tr><td>PHITS 按日志修订</td><td>通过</td><td class="open">冲突</td></tr>
+      <tr><td>PHITS 按反馈修订</td><td>通过</td><td class="open">冲突</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="replay">
+  <div><h2 id="check">离线回放四份判定</h2>
+    <p>在<a href="$repo">仓库</a>根目录执行此命令，只需 Python 3.10 及以上版本的标准库。京都回放从存档观测开始，仅接受上表中的四份案例。</p>
+  </div>
+  <div>
+    <pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+    <p>退出码 <strong>0</strong> 表示成功复现全部预期判定，包括 PHITS 的冲突。<a href="$repo#offline-reproduction">复算说明</a></p>
+  </div>
+</section>
+<section class="citations" id="cite">
+  <h2>引用与版本</h2>
+  <p><strong>软件</strong>　Shiyang Zhang，<a href="$repo">MCPair</a>。注明使用的 Git 提交号（<code>git rev-parse HEAD</code>）。<a href="$repo/blob/main/CITATION.cff">CITATION.cff</a></p>
+  <p><strong>数据</strong>　引用 <a href="iron-data.html#cite">four-cells.csv</a> 及其版本，列出比较的开关、角区、能区和计数口径。<a href="../four-cells.bib" download>BibTeX</a> · <a href="../four-cells.ris" download>RIS</a></p>
+</section>

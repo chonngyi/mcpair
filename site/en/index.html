@@ -1,0 +1,58 @@
+Geant4, FLUKA and PHITS input verification and scoring
+Compare physics settings and scoring in Monte Carlo particle transport. Replay Geant4, FLUKA and PHITS checks, diagnose tally errors and explore thin-iron neutron yields.
+Monte Carlo particle transport
+<section id="software" class="intro" aria-labelledby="project">
+  <div>
+    <p class="label">Monte Carlo particle transport</p>
+    <h1 id="project">MCPair</h1>
+    <p class="lead">Compare physics settings and scoring in Geant4, FLUKA and PHITS.</p>
+    <p class="blurb">Nearly equal neutron yields can hide different physics settings. MCPair uses native readbacks to check LLM-generated inputs against the task. Replay the archived examples offline or trace a tally error to its source.</p>
+    <div class="actions"><a class="primary" href="#cases">Browse cases</a><a href="#replay">Run the offline check</a></div>
+  </div>
+  <figure class="plot" aria-labelledby="chart">
+    <p class="label">800 <span class="unit">MeV</span> protons on thin iron</p>
+    <h2 id="chart">Free-neutron yield ratio</h2>
+    <p class="small">Geant4 / FLUKA · 35.18–107.29 MeV · 4π</p>
+    $graph
+    <figcaption>The default pair (gold) has clustering on in Geant4 and off in FLUKA. Whiskers show ±2 Monte Carlo standard errors. <a href="iron-data.html">Explore the data →</a></figcaption>
+  </figure>
+</section>
+<section class="study" id="cases">
+  <div><p class="label">Technical cases</p><h2>From output to evidence</h2>
+  <p>Start with a diagnostic, a disputed quantity or a result that looks right. Each case links the check to the original inputs, readbacks or data.</p>
+  <p><a href="checklist.html">Trace the archived verdicts →</a></p></div>
+  <ul class="cases">$cases</ul>
+</section>
+<section id="kyoto" class="study">
+  <div>
+    <p class="label">Kyoto · 107 <span class="unit">MeV</span> protons on lead</p>
+    <h2 id="case">Two PHITS revisions</h2>
+    <p>Both revisions passed the six-bin neutron exit-spectrum check. The requested per-history variance and complete parameter echo remained missing.</p>
+    <p><a href="phits-t-cross.html">Initial diagnostic</a> · <a href="llm-input-review.html">Remaining requirements</a></p>
+  </div>
+  <table>
+    <caption>Each input paired with the Geant4 reference</caption>
+    <thead><tr><th scope="col">Input</th><th scope="col">Exit spectrum</th><th scope="col">Task requirements</th></tr></thead>
+    <tbody>
+      <tr><td>FLUKA</td><td>Pass</td><td>Pass</td></tr>
+      <tr><td>PHITS initial</td><td class="open">Conflict</td><td class="open">Conflict</td></tr>
+      <tr><td>PHITS log revision</td><td>Pass</td><td class="open">Conflict</td></tr>
+      <tr><td>PHITS feedback revision</td><td>Pass</td><td class="open">Conflict</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="replay">
+  <div><h2 id="check">Replay the four checks</h2>
+    <p>Run from the <a href="$repo">repository</a> root with Python 3.10+ and the standard library. The Kyoto replay starts from archived observations. It accepts the four examples shown above.</p>
+  </div>
+  <div>
+    <pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+    <p>Exit code <strong>0</strong> means all archived outcomes were reproduced, including the expected PHITS conflicts. <a href="$repo#offline-reproduction">Reproduction guide</a></p>
+  </div>
+</section>
+<section class="citations" id="cite">
+  <h2>Citation and version</h2>
+  <p><strong>Software</strong> · Shiyang Zhang, <a href="$repo">MCPair</a>. Include the Git commit you used (<code>git rev-parse HEAD</code>). <a href="$repo/blob/main/CITATION.cff">CITATION.cff</a></p>
+  <p><strong>Data</strong> · Cite the <a href="iron-data.html#cite">four-cells.csv revision</a> with the switches, angle, energy band and neutron count. <a href="four-cells.bib" download>BibTeX</a> · <a href="four-cells.ris" download>RIS</a></p>
+</section>
+<p id="zh" lang="zh"><a href="zh/">中文版本 · 蒙特卡罗输运输入核查与计分排错</a></p>

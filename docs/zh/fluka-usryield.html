@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLUKA USRYIELD 的截面与中子产额 | MCPair</title>
+  <meta name="description" content="FLUKA 用户归一因子为 1，采用的截面却为 20.534 mb。用薄铁靶算例核对 USRYIELD 计分模式、每初级产额和能量单位。">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/zh/fluka-usryield.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/fluka-usryield.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/fluka-usryield.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/fluka-usryield.html">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="FLUKA USRYIELD 的截面与中子产额 | MCPair">
+  <meta property="og:description" content="FLUKA 用户归一因子为 1，采用的截面却为 20.534 mb。用薄铁靶算例核对 USRYIELD 计分模式、每初级产额和能量单位。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/zh/fluka-usryield.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · 蒙卡输入核查与计分">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "FLUKA USRYIELD 的截面与中子产额",
+  "description": "FLUKA 用户归一因子为 1，采用的截面却为 20.534 mb。用薄铁靶算例核对 USRYIELD 计分模式、每初级产额和能量单位。",
+  "url": "https://chonngyi.github.io/mcpair/zh/fluka-usryield.html",
+  "inLanguage": "zh",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "FLUKA USRYIELD 的截面与中子产额",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L395-L424",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L782-L840",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L85-L129"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">跳至正文</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · 首页"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="主导航">
+      <a href="./#cases">案例</a><a href="iron-data.html">数据</a>
+      <a href="checklist.html">核查清单</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="../fluka-usryield.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">FLUKA · 计分排错</p>
+<h1>FLUKA USRYIELD 的截面与中子产额</h1>
+<p class="lead">用户归一因子为 1 时，USRYIELD 仍可能给出截面。要把计分模式、截面因子与所求物理量一起核对。</p>
+<h2 id="output">正常运行后的计分错误</h2>
+<p>800 MeV 质子入射薄铁靶的开发输入通过了 13 项物理核查。查看 CERN FLUKA 4-5.2 的<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L85-L129">探测器 N01A1 记录</a>，用户归一因子为 1，实际采用的截面却为 20.534 mb。</p>
+<p><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L274-L339">S05 和 S06 记录</a>显示，FLUKA 给出双微分截面 d²σ/(dE dΩ)。Geant4 统计的是每个入射质子的双微分产额 d²N/(dE dΩ)。单独换算能量单位无法消除这个差别。</p>
+<h2 id="repair">核对卡片与实际读回</h2>
+<p>原输入为 <code>ixa=1</code>、输出单元 <code>−21</code>，修订版选择产额模式 <code>ixa=3</code> 和格式化输出 <code>+21</code>。应核对两行卡片及角度约定，单看输出单元的正负无法判断计分量。</p>
+<p>第一次修改后，程序又因<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L395-L424">几何头格式错误</a>停止。修复后才从<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L437-L535">原生输出</a>读到 1 mb 的名义因子。<a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/records/early-Fe-scoring.json#L782-L840">复核记录</a>确认两侧均为每初级产额。</p>
+<h2 id="bin">另一份正式计算中的单格换算</h2>
+<p><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/verification.json#L12-L41">Fe-M01 的 f00 流</a>首格覆盖 35.18064–41.25585 MeV 和 0–45°。原值已按入射质子数归一。每 GeV 的密度乘 0.001 换成每 MeV，再对能量与立体角积分。</p>
+<pre><code>0.0076027 × 0.001 × (41.25585 − 35.18064)
+× 2π(1 − cos 45°) ≈ 8.50 × 10⁻⁵</code></pre>
+<p>这就是该格对每个入射质子中子产额的贡献。<a href="energy-angle-covariance.html">继续合并各格并估计不确定度</a>。</p>
+<div class="related"><a href="./#cases">案例目录</a>
+<a href="checklist.html">对照案例核查清单</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>输运程序与文献</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · 原创图文和数据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">引用</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">许可与第三方材料</a></span></footer>
+</div>
+</body>
+</html>

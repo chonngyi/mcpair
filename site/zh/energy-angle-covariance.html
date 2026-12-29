@@ -1,0 +1,14 @@
+蒙卡能角分箱合并后的标准误与协方差
+合并 28 个相关能角格，用公开的均值和协方差矩阵复算 Geant4 薄铁靶中子产额与蒙卡标准误，核对与 FLUKA 的产额比误差。
+统计处理 · 分箱协方差
+<p class="lead">先在每个独立批次或随机流内合并各格，再用批次或流之间的波动估计标准误。一条历史可能同时对多个格子有贡献。</p>
+<h2 id="example">薄铁靶的 28 格求和</h2>
+<p>800 MeV 质子算例的 4π 自由中子窗口包含七个能箱（1–7）和四个极角区。Geant4 默认设置下，每个入射质子对应的中子产额为 $mean。计入全部协方差，标准误为 <strong>$joint</strong>。</p>
+<p>这里的 C 是各格<strong>均值</strong>的协方差矩阵。各格已经积分时，把选中子矩阵的全部元素各加一次，再开平方即可得到和的标准误。其他问题中的非对角项也可能为负。</p>
+<h2 id="reproduce">用 Python 标准库复算</h2>
+<p>在仓库根目录执行。<a href="$study/results/g4-default-covariance.json">矩阵</a>已计入批次数，无需再除。将两个输出与<a href="$study/presentation-20261114/yields.csv#L2">产额表中的均值和标准误</a>核对。</p>
+$projection
+<h2 id="units">从微分密度到跨程序比值</h2>
+<p>若输出微分密度，先<a href="fluka-usryield.html#bin">逐格积分</a>。本例使用 800 个 Geant4 批次和 40 个 FLUKA 流。两侧独立运行时，记均值为 G、F，均值的方差为 vG、vF，一阶误差传播给出</p>
+<pre><code>Var(G/F) ≈ vG/F² + G² vF/F⁴</code></pre>
+<p>共享历史或复用分母时还需计入相应协方差。<a href="iron-data.html">400 行数据</a>中的窗口彼此有重叠，误差线表示逐点蒙卡误差。<a href="$study/analyze.py#L36-L62">估计公式</a> · <a href="$study/analyze.py#L120-L166">矩阵投影</a></p>

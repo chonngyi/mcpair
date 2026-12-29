@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHITS T-Cross axis error in a neutron spectrum | MCPair</title>
+  <meta name="description" content="PHITS 3.370 stopped before transport with an unknown axis in T-Cross. Compare axis = ang and axis = eng in the archived inputs for a beam-axis neutron spectrum.">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/phits-t-cross.html">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/phits-t-cross.html">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/phits-t-cross.html">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/phits-t-cross.html">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="PHITS T-Cross axis error in a neutron spectrum | MCPair">
+  <meta property="og:description" content="PHITS 3.370 stopped before transport with an unknown axis in T-Cross. Compare axis = ang and axis = eng in the archived inputs for a beam-axis neutron spectrum.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/phits-t-cross.html">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · Monte Carlo input verification and scoring">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "PHITS T-Cross axis error in a neutron spectrum",
+  "description": "PHITS 3.370 stopped before transport with an unknown axis in T-Cross. Compare axis = ang and axis = eng in the archived inputs for a beam-axis neutron spectrum.",
+  "url": "https://chonngyi.github.io/mcpair/phits-t-cross.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "@type": "TechArticle",
+  "headline": "PHITS T-Cross axis error in a neutron spectrum",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MCPair",
+    "url": "https://chonngyi.github.io/mcpair/"
+  },
+  "isBasedOn": [
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-feedback/lead.inp#L77-L104",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-first/lead.inp#L72-L99",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-raw/lead.inp#L69-L96",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-first.json#L95",
+    "https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/src/xcode_accept/artifact_kernel/exit_spectrum.py#L109-L117"
+  ]
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · Home"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="Main">
+      <a href="./#cases">Cases</a><a href="iron-data.html">Data</a>
+      <a href="checklist.html">Checklist</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="zh/phits-t-cross.html" lang="zh" hreflang="zh">中文</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<article class="article">
+<p class="label">PHITS · Input diagnostic</p>
+<h1>PHITS T-Cross axis error in a neutron spectrum</h1>
+<p class="lead">For the archived PHITS 3.370 neutron spectrum, the <code>[T-Cross]</code> block for <code>rings.out</code> specified <code>axis = ang</code>. Both runnable revisions used <code>axis = eng</code> and retained the angular bins.</p>
+<p class="note"><a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/observations/phits-first.json#L95">PHITS diagnostic in the archive</a> · Stopped before transport</p>
+<h2 id="axis">The output axis and the polar axis</h2>
+<p>PHITS reported an unknown axis name and identified the tally type. There are two T-Cross blocks. Identify each by its output filename. The <code>crossings.out</code> block kept <code>axis = reg</code> in all three inputs. Compare the <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-first/lead.inp#L72-L99">initial rings tally</a> with the <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-raw/lead.inp#L69-L96">log revision</a> and <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/inputs/phits-feedback/lead.inp#L77-L104">feedback revision</a>.</p>
+<p>In the revised rings tally, <code>eng</code> selects the energy axis. <code>output = a-curr</code> and <code>iangform = 3</code> retain angular current relative to the incident +z direction. The separate crossings tally changed too. This comparison establishes a working combination for this deck, without isolating a single edit.</p>
+<h2 id="rings">Six bins from five angular intervals</h2>
+<p>For 107 MeV protons on lead, retain only the rings 57.5–62.5°, 87.5–92.5° and 117.5–122.5°. The two intervening intervals are gaps. Pair each ring with [0.7, 2) and [2, 20) MeV at exit.</p>
+<p>Sum outward neutron crossing weights over both ends and the curved wall. Divide by all completed incident protons, including those with zero contribution, times ΔE and the full ring solid angle. The <a href="https://github.com/chonngyi/mcpair/blob/cceceb2de210704d933d10015a83657559549d2e/evidence/kyoto/src/xcode_accept/artifact_kernel/exit_spectrum.py#L109-L117">probe scope</a> leaves exact-edge and exact 90° hits untested.</p>
+<p><a href="llm-input-review.html">Two missing outputs after the tally passed →</a></p>
+<div class="related"><a href="./#cases">All cases</a>
+<a href="checklist.html">Case checklist</a></div>
+</article>
+  </main>
+  <details class="sources">
+    <summary>Transport codes and references</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · Original text, figures and data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">Cite</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">Licenses and exclusions</a></span></footer>
+</div>
+</body>
+</html>

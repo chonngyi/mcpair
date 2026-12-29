@@ -1,0 +1,13 @@
+蒙卡输入与计分核查清单
+从判定追溯到原始字段。对照 FLUKA 计分卡、Geant4 截断声明与两份 PHITS 修订输入，分清三种不同的修改结果。
+证据导读 · 存档案例
+<p class="lead">输入修订后，究竟改了什么？下面三份记录分别涉及计分卡、设置声明和两项仍未交付的输出。</p>
+<div class="actions"><a class="primary" href="${root}checklist.md" download>下载案例笔记 · 英文 Markdown</a><a href="$base/settings-source/checklist.json">薄靶原始清单</a></div>
+<h2 id="quantity">FLUKA 的计分量</h2>
+<p>早期薄铁靶记录的 <a href="$base/records/early-Fe-scoring.json#L274-L339">S05 和 S06</a> 指向截面。对照<a href="$base/records/early-Fe-scoring.json#L437-L535">修订后的读回</a>，一起看 <code>ixa</code> 和实际采用的截面因子。两次的用户归一因子均为 1。<a href="fluka-usryield.html">查看改卡过程</a>。</p>
+<h2 id="cut">Geant4 的截断声明与实际取值</h2>
+<p>在 Fe-M01 的<a href="$base/records/Fe-M01-r1.json#L191-L206">第一轮</a>和<a href="$base/records/Fe-M01-r2.json#L191-L206">第二轮</a>中定位 P26，比较 <code>answer</code> 与 <code>effective</code>。质子产生截断的声明从 0.1 改成 0 mm，实际值始终是 0 mm。</p>
+<h2 id="outputs">PHITS 回放中的任务冲突</h2>
+<pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+<p>在仓库根目录执行，比较 <code>phits-raw</code> 和 <code>phits-feedback</code> 的 <code>scoring</code> 与 <code>requested_task</code>。退出码 0 表示连同存档中的冲突也复现了。<a href="llm-input-review.html">定位两项缺失的输出</a>。</p>
+<p class="note"><a href="$base/kyoto/README.md">京都文件清单</a>校验分发副本，其中 PHITS 安装路径已替换。观测记录中的输入哈希标识实际执行的原件。</p>

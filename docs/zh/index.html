@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPair | Geant4、FLUKA 与 PHITS 蒙卡输入核查</title>
+  <meta name="description" content="蒙特卡罗粒子输运跨程序比较。用真实输出排查 FLUKA USRYIELD、PHITS T-Cross 计分错误，比较中子产额，离线复核大模型生成的输入。">
+
+  <link rel="canonical" href="https://chonngyi.github.io/mcpair/zh/">
+  <link rel="alternate" hreflang="en" href="https://chonngyi.github.io/mcpair/">
+  <link rel="alternate" hreflang="zh" href="https://chonngyi.github.io/mcpair/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://chonngyi.github.io/mcpair/">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <meta name="theme-color" content="#092f36">
+  <meta property="og:title" content="MCPair | Geant4、FLUKA 与 PHITS 蒙卡输入核查">
+  <meta property="og:description" content="蒙特卡罗粒子输运跨程序比较。用真实输出排查 FLUKA USRYIELD、PHITS T-Cross 计分错误，比较中子产额，离线复核大模型生成的输入。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chonngyi.github.io/mcpair/zh/">
+  <meta property="og:image" content="https://chonngyi.github.io/mcpair/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MCPair · 蒙卡输入核查与计分">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="MCPair">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "MCPair",
+  "description": "蒙特卡罗粒子输运跨程序比较。用真实输出排查 FLUKA USRYIELD、PHITS T-Cross 计分错误，比较中子产额，离线复核大模型生成的输入。",
+  "url": "https://chonngyi.github.io/mcpair/zh/",
+  "inLanguage": "zh",
+  "isAccessibleForFree": true,
+  "@type": "SoftwareSourceCode",
+  "@id": "https://chonngyi.github.io/mcpair/#software",
+  "author": {
+    "@type": "Person",
+    "name": "Shiyang Zhang"
+  },
+  "codeRepository": "https://github.com/chonngyi/mcpair",
+  "programmingLanguage": "Python",
+  "license": "https://github.com/chonngyi/mcpair/blob/main/LICENSE"
+}
+  </script>
+
+</head>
+<body>
+<a class="skip" href="#top">跳至正文</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" aria-label="MCPair · 首页"><svg aria-hidden="true" viewBox="0 0 45 30" fill="none" stroke-width="2.6">
+        <path d="M2 22 H12 C22 22 23 7 33 7 H43" stroke="#00756a"/>
+        <path d="M2 7 H12 C22 7 23 22 33 22 H43" stroke="#102e35"/>
+        <circle cx="11" cy="7" r="3.5" fill="#102e35"/><circle cx="34" cy="7" r="3.5" fill="#00756a"/>
+      </svg> MCPair</a>
+    <nav aria-label="主导航">
+      <a href="./#cases">案例</a><a href="iron-data.html">数据</a>
+      <a href="checklist.html">核查清单</a><a href="https://github.com/chonngyi/mcpair">GitHub</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="top" tabindex="-1">
+<section id="software" class="intro" aria-labelledby="project">
+  <div>
+    <p class="label">蒙特卡罗粒子输运</p>
+    <h1 id="project">MCPair</h1>
+    <p class="lead">核对 Geant4、FLUKA 和 PHITS 的设置与计分</p>
+    <p class="blurb">两套程序的中子产额接近，物理开关却可能不同。MCPair 用运行时读回核对大模型生成的蒙卡输入。这里可离线复核存档案例，查阅计分排错过程和原始数据。</p>
+    <div class="actions"><a class="primary" href="#cases">查阅案例</a><a href="#replay">离线复核</a></div>
+  </div>
+  <figure class="plot" aria-labelledby="chart">
+    <p class="label">800 <span class="unit">MeV</span> 质子入射薄铁靶</p>
+    <h2 id="chart">自由中子产额比</h2>
+    <p class="small">Geant4 / FLUKA · 35.18–107.29 MeV · 4π</p>
+    <div class="graph"><div class="sample labels"><span>团簇开关</span><span>产额比 ± 2 MCSE</span><span>比值</span></div>
+<div class="sample default"><span>开 / 关</span><span class="scale" aria-hidden="true"><i style="left:9.9140%;width:4.4938%"></i></span><span>1.022<span class="sr"> ± 0.022</span></span></div>
+<div class="sample"><span>开 / 开</span><span class="scale" aria-hidden="true"><i style="left:38.6028%;width:5.7444%"></i></span><span>1.315<span class="sr"> ± 0.029</span></span></div>
+<div class="sample"><span>关 / 关</span><span class="scale" aria-hidden="true"><i style="left:43.1371%;width:5.7574%"></i></span><span>1.360<span class="sr"> ± 0.029</span></span></div>
+<div class="sample"><span>关 / 开</span><span class="scale" aria-hidden="true"><i style="left:81.3664%;width:7.3556%"></i></span><span>1.750<span class="sr"> ± 0.037</span></span></div>
+<div class="sample" aria-hidden="true"><span></span><span class="ticks"><span>1.0</span><span>1.2</span><span>1.4</span><span>1.6</span><span>1.8</span></span><span></span></div></div>
+    <figcaption>金色为默认组合，Geant4 开启团簇形成，FLUKA 关闭聚并。误差线表示 ±2 倍蒙卡标准误。<a href="iron-data.html">查看完整数据 →</a></figcaption>
+  </figure>
+</section>
+<section class="study" id="cases">
+  <div><p class="label">技术案例</p><h2>从输出追查计分问题</h2>
+  <p>从报错原文、计分量的单位或一组看似合理的结果出发，回到原始输入、程序读回和数据逐项核对。</p>
+  <p><a href="checklist.html">对照案例核查清单 →</a></p></div>
+  <ul class="cases"><li><a href="fluka-usryield.html"><span>FLUKA · 计分排错</span><strong>FLUKA USRYIELD 的截面与中子产额</strong></a></li>
+<li><a href="phits-t-cross.html"><span>PHITS · 输入报错</span><strong>PHITS T-Cross 计分轴报错与 ang、eng 的选择</strong></a></li>
+<li><a href="geant4-fluka-comparison.html"><span>薄铁靶 · 物理设置</span><strong>Geant4 与 FLUKA 中子产额接近时的设置差异</strong></a></li>
+<li><a href="energy-angle-covariance.html"><span>统计处理 · 分箱协方差</span><strong>蒙卡能角分箱合并后的标准误与协方差</strong></a></li>
+<li><a href="llm-input-review.html"><span>大模型输入 · 任务完整性</span><strong>大模型修订的 PHITS 输入仍缺两项输出</strong></a></li></ul>
+</section>
+<section id="kyoto" class="study">
+  <div>
+    <p class="label">京都算例 · 107 <span class="unit">MeV</span> 质子入射铅靶</p>
+    <h2 id="case">两次 PHITS 修订</h2>
+    <p>两次修订都通过了六个能角区间的出靶中子谱计分核查。任务要求的逐历史方差和完整参数回显仍然缺失。</p>
+    <p><a href="phits-t-cross.html">初版报错</a> · <a href="llm-input-review.html">修订后的缺项</a></p>
+  </div>
+  <table>
+    <caption>各版输入分别与同一份 Geant4 参考输入配对</caption>
+    <thead><tr><th scope="col">输入</th><th scope="col">出靶谱</th><th scope="col">任务要求</th></tr></thead>
+    <tbody>
+      <tr><td>FLUKA</td><td>通过</td><td>通过</td></tr>
+      <tr><td>PHITS 初版</td><td class="open">冲突</td><td class="open">冲突</td></tr>
+      <tr><td>PHITS 按日志修订</td><td>通过</td><td class="open">冲突</td></tr>
+      <tr><td>PHITS 按反馈修订</td><td>通过</td><td class="open">冲突</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="replay">
+  <div><h2 id="check">离线回放四份判定</h2>
+    <p>在<a href="https://github.com/chonngyi/mcpair">仓库</a>根目录执行此命令，只需 Python 3.10 及以上版本的标准库。京都回放从存档观测开始，仅接受上表中的四份案例。</p>
+  </div>
+  <div>
+    <pre><code>python3 -IB evidence/kyoto/verify.py --check</code></pre>
+    <p>退出码 <strong>0</strong> 表示成功复现全部预期判定，包括 PHITS 的冲突。<a href="https://github.com/chonngyi/mcpair#offline-reproduction">复算说明</a></p>
+  </div>
+</section>
+<section class="citations" id="cite">
+  <h2>引用与版本</h2>
+  <p><strong>软件</strong>　Shiyang Zhang，<a href="https://github.com/chonngyi/mcpair">MCPair</a>。注明使用的 Git 提交号（<code>git rev-parse HEAD</code>）。<a href="https://github.com/chonngyi/mcpair/blob/main/CITATION.cff">CITATION.cff</a></p>
+  <p><strong>数据</strong>　引用 <a href="iron-data.html#cite">four-cells.csv</a> 及其版本，列出比较的开关、角区、能区和计数口径。<a href="../four-cells.bib" download>BibTeX</a> · <a href="../four-cells.ris" download>RIS</a></p>
+</section>
+  </main>
+  <details class="sources">
+    <summary>输运程序与文献</summary>
+    <p><a href="https://geant4.web.cern.ch/about/publications.html">Geant4 11.4.3</a> · S. Agostinelli et al., NIM A 506, 250–303 (2003). J. Allison et al., IEEE TNS 53, 270–278 (2006) and NIM A 835, 186–225 (2016).</p>
+    <p><a href="https://fluka.cern/documentation/references">CERN FLUKA 4-5.2</a> · <a href="https://fluka.cern">fluka.cern</a> · C. Ahdida et al., New capabilities of the FLUKA multi-purpose code, Front. Phys. 9, 788253 (2022). G. Battistoni et al., Overview of the FLUKA code, Ann. Nucl. Energy 82, 10–18 (2015).</p>
+    <p><a href="https://phits.jaea.go.jp/">PHITS 3.370</a> · T. Sato et al., J. Nucl. Sci. Technol. 61, 127–135 (2024). A. Boudard et al., Phys. Rev. C 87, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, J. Phys. Soc. Jpn. 76, 044201 (2007).</p>
+  </details>
+  <footer><span>Shiyang Zhang · MCPair · 原创图文和数据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span><a href="./#cite">引用</a> · <a href="https://github.com/chonngyi/mcpair/blob/main/LICENSE">许可与第三方材料</a></span></footer>
+</div>
+</body>
+</html>

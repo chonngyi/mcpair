@@ -1,29 +1,37 @@
 # MCPair
 
-**Cross-code verification of LLM-generated inputs for Geant4, FLUKA, and PHITS**
+**Monte Carlo input verification and scoring for Geant4, FLUKA and PHITS**
 
-Two Monte Carlo particle transport codes can predict nearly identical neutron yields with different physics settings. In the [800 MeV proton benchmark on thin iron](#within-code-switch-responses-versus-output-proximity), the default Geant4/FLUKA free-neutron yield ratio was **1.022 ± 0.022** (4π, 35.18–107.29 MeV, ±2 MCSE). Geant4 had light-cluster formation enabled and CERN FLUKA had coalescence disabled.
+In an [800 MeV proton comparison on thin iron](#within-code-switch-responses-versus-output-proximity), Geant4 and FLUKA predicted nearly equal free-neutron yields. Their ratio was **1.022 ± 0.022** (4π, 35.18–107.29 MeV, ±2 MCSE). Geant4 had light-cluster formation on and FLUKA had coalescence off.
 
-MCPair checks physics settings and tallies before production runs. It treats large language models (LLMs) as untrusted input generators. A deterministic kernel reads the native inputs, initialization or probe output, and scoring code. The [paired setting record](#architecture-and-paired-records) shows what each code used, what the input author declared, and what the task required.
+MCPair checks the physics settings and tally definitions in LLM-generated particle transport inputs against a shared task. This repository replays archived checks and reproduces neutron yields offline. The [case checklist](docs/checklist.md) traces three examples to their evidence. The replay commands accept the supplied cases only.
 
-**Try it offline** from the repository root with Python 3.10+. The [Kyoto neutron exit spectrum example](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) needs only the Python standard library.
+[Project site](https://chonngyi.github.io/mcpair/) · [中文案例与核查清单](https://chonngyi.github.io/mcpair/zh/) · [Supported codes](#supported-codes) · [Reproduction](#offline-reproduction) · [Citation](#citation)
+
+## First offline check
+
+With Python 3.10+ and Git, run the Kyoto example using only the standard library.
 
 ```sh
+git clone https://github.com/chonngyi/mcpair.git
+cd mcpair
 python3 -IB evidence/kyoto/verify.py --check
 ```
 
-An exit code of `0` means all four archived verdicts were reproduced, including the expected PHITS conflicts. With NumPy you can also [reproduce the thin-iron neutron yields and covariances](#offline-reproduction) from archived Geant4 and FLUKA results.
+Exit code `0` means all four archived verdicts were reproduced, including the expected PHITS conflicts. In `phits-feedback`, the scoring definition passes while the requested task remains in conflict. No transport installation is needed.
 
-<details>
-<summary>中文简介 · 蒙特卡罗粒子输运的跨程序输入核查</summary>
+## Cases and data
 
-MCPair 在正式计算前核对大语言模型生成的 Geant4、FLUKA 和 PHITS 输入，检查物理设置和计分定义是否符合共同的计算要求。利用仓库中的公开记录，可以离线核查京都厚铅靶的出射中子能谱计分，也可以复算薄铁靶的中子产额与协方差。
+| Starting point | Evidence to inspect |
+| --- | --- |
+| [FLUKA USRYIELD cross section or yield?](https://chonngyi.github.io/mcpair/fluka-usryield.html) | [A user normalization of 1 and an adopted cross section of 20.534 mb](evidence/records/early-Fe-scoring.json#L116-L129) |
+| [PHITS 3.370 T-Cross input error](https://chonngyi.github.io/mcpair/phits-t-cross.html) | [T-Cross axis selection in the stopped PHITS run](evidence/kyoto/observations/phits-first.json#L95) |
+| [Geant4 and FLUKA comparison](https://chonngyi.github.io/mcpair/geant4-fluka-comparison.html) | [Reference selected from switch settings before transport](evidence/records/formal-transport-plan.json#L14-L25) |
+| [Energy and angle bin covariance](https://chonngyi.github.io/mcpair/energy-angle-covariance.html) | [Standard error for a sum of 28 correlated bins](evidence/experiments/lower-half-case/analyze.py#L120-L166) |
+| [LLM input review after a successful run](https://chonngyi.github.io/mcpair/llm-input-review.html) | [Per-history variance and complete parameter echo](evidence/kyoto/README.md) |
+| [Explore 400 neutron yield ratios](https://chonngyi.github.io/mcpair/iron-data.html) | [four-cells.csv](evidence/experiments/lower-half-case/presentation-20261114/four-cells.csv) · [Individual yields](evidence/experiments/lower-half-case/presentation-20261114/yields.csv) |
 
-</details>
-
-[Supported codes](#supported-codes) · [Architecture](#architecture-and-paired-records) · [Codex CLI compatibility](#codex-cli-and-coding-agent-compatibility) · [Thin-target case](#thin-target-verification-and-yield-shifts-800-mev-fepb) · [Kyoto and PHITS](#thick-target-contract-and-phits-reuse-107-mev-kyoto-pb) · [Offline reproduction](#offline-reproduction)
-
----
+中文入口 · [蒙特卡罗输运跨程序比较](https://chonngyi.github.io/mcpair/zh/geant4-fluka-comparison.html) · [FLUKA 计分排错](https://chonngyi.github.io/mcpair/zh/fluka-usryield.html) · [PHITS 输入报错](https://chonngyi.github.io/mcpair/zh/phits-t-cross.html) · [薄铁靶数据](https://chonngyi.github.io/mcpair/zh/iron-data.html)
 
 ## Supported codes
 
@@ -56,7 +64,9 @@ Keeping these four verdicts separate gives an unambiguous rule before running pr
 
 ### Codex CLI and coding-agent compatibility
 
-All LLM-authored input-generation and review experiments archived with MCPair were executed with **`gpt-6.1-sol` (`high` reasoning effort)** inside **Codex CLI**. Because MCPair runs strictly as standalone Python CLI commands operating on native input files, optional JSON declarations, and runtime receipts—returning structured JSON/Markdown verdicts with standard exit codes (`0` pass, `1` open task requirements, `2` integrity failure)—it is **directly compatible with Codex CLI workflows** without requiring any vendor-specific plugin or model modification, and transfers cleanly to other CLI-based coding agents (such as Claude Code or custom shell pipelines).
+Codex CLI or another shell-based coding agent can run the same [offline commands](#offline-reproduction). Inspect the JSON for each example, including the unmet requirements. The Kyoto command reads four named examples from a fixed archive.
+
+The archived LLM input-generation and review experiments used `gpt-6.1-sol` (high reasoning effort) in Codex CLI. Replaying the records requires no model calls.
 
 ## Thin-target verification and yield shifts (800 MeV Fe/Pb)
 
@@ -64,7 +74,7 @@ All LLM-authored input-generation and review experiments archived with MCPair we
 
 Separating task conformance from declaration accuracy isolates two opposite remedies across archived 800 MeV thin-target pairs:
 
-- **Silent cross-section tally defect (card repair required):** Applying the nine scoring checks to an archived iron development deck that had passed clean execution and all 13 initial physics checks revealed that FLUKA's `USRYIELD` was scoring a plain differential cross section (`adopted cross section: 20.534 mb` for hydrogen) instead of per-primary neutron yield. Rewriting the cards to yield mode (`ixa=3`, unit `+21`) restored the intended observable (`1.0 mb` nominal factor). [Native output](evidence/records/early-Fe-scoring.json#L85-L129) · [Scoring record](evidence/records/early-Fe-scoring.json#L274-L339)
+- **Silent cross-section tally defect (card repair required):** Applying the nine scoring checks to an archived iron development deck that had passed clean execution and all 13 initial physics checks revealed that FLUKA's `USRYIELD` was scoring a double-differential cross section (adopted factor 20.534 mb) instead of per-primary neutron yield. The first edit stopped at a geometry header error. After that repair, [native readback](evidence/records/early-Fe-scoring.json#L437-L535) confirmed yield mode (`ixa=3`), formatted output (`+21`) and a nominal `1.0 mb` factor. [Native output](evidence/records/early-Fe-scoring.json#L85-L129) · [Scoring record](evidence/records/early-Fe-scoring.json#L274-L339)
 - **Declaration-only updates (valid decks preserved):** Four thin iron and lead evaluation pairs (`Fe-M01`, `Fe-C01`, `Pb-M01`, `Pb-C01`) passed all shared physics and scoring checks in round 1 while misreporting Geant4 target proton cut (`P26`), neutron cutoff presence (`P23`), or exact library IDs (`P28`). Updating only the structured declarations cleared all 22 checks in round 2 with every native input file checksum-identical. [Fe-M01 r2 record](evidence/records/Fe-M01-r2.json#L48-L70) · [All thin-target records](evidence/records/)
 
 ### Within-code switch responses versus output proximity
@@ -99,7 +109,7 @@ Applying the identical exit-spectrum sub-contract to Geant4/FLUKA and three arch
 | Archived pair | Exit-spectrum sub-contract | Requested task requirements | Key diagnostic |
 | --- | --- | --- | --- |
 | `fluka` (Geant4/FLUKA) | **Pass** | **Pass** (listed checks) | All listed geometry, source, and 6-bin scoring checks satisfied |
-| `phits-first` (initial attempt) | **Conflict** | **Conflict** | Halted pre-transport on `Unknown axis name` in `[T-Cross]` |
+| `phits-first` (initial attempt) | **Conflict** | **Conflict** | Stopped before transport with an unrecognized axis in `[T-Cross]` |
 | `phits-raw` (log-only revision) | **Pass** | **Conflict** | Scoring passes; per-history variance and full parameter echo missing |
 | `phits-feedback` (feedback revision) | **Pass** | **Conflict** | Scoring passes; same two task requirements remain open |
 
@@ -143,9 +153,13 @@ Reproduces `1.3192` (`Fe-M01`) and `1.3141` (`Fe-C01`) from 800 Geant4 batches a
 ## Transport software
 
 - **Geant4 11.4.3:** S. Agostinelli et al., *Nucl. Instrum. Meth. A* **506**, 250–303 (2003); J. Allison et al., *IEEE Trans. Nucl. Sci.* **53**, 270–278 (2006); J. Allison et al., *Nucl. Instrum. Meth. A* **835**, 186–225 (2016). [Geant4 publications](https://geant4.web.cern.ch/about/publications.html)
-- **CERN FLUKA 4-5.2:** C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022); G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [FLUKA references](https://fluka.cern/documentation/references)
-- **PHITS 3.370:** T. Sato et al., *J. Nucl. Sci. Technol.* **61**, 127–135 (2024). [PHITS references](https://phits.jaea.go.jp/)
+- **[CERN FLUKA](https://fluka.cern) 4-5.2:** C. Ahdida et al., *Frontiers in Physics* **9**, 788253 (2022); G. Battistoni et al., *Annals of Nuclear Energy* **82**, 10–18 (2015). [FLUKA references](https://fluka.cern/documentation/references)
+- **PHITS 3.370:** T. Sato et al., *J. Nucl. Sci. Technol.* **61**, 127–135 (2024). A. Boudard et al., *Phys. Rev. C* **87**, 014606 (2013). K. Iida, A. Kohama and K. Oyamatsu, *J. Phys. Soc. Jpn.* **76**, 044201 (2007). [PHITS references](https://phits.jaea.go.jp/)
+
+## Citation
+
+Cite **Shiyang Zhang, MCPair**, https://github.com/chonngyi/mcpair, with the commit you used (`git rev-parse HEAD`). [CITATION.cff](CITATION.cff) describes the software. For the [thin-iron dataset](https://chonngyi.github.io/mcpair/iron-data.html#cite), also identify the CSV, selected settings, region, energy band and metric. Download the data citation in [BibTeX](https://chonngyi.github.io/mcpair/four-cells.bib) or [RIS](https://chonngyi.github.io/mcpair/four-cells.ris). Describe any changes and retain third-party notices.
 
 ## Licensing
 
-MCPair code and physics checklists use the **MIT License**; original research data, records, documentation, and figures use **CC BY 4.0**. Archived FLUKA outputs and quoted third-party materials retain their original notices and are excluded from both licenses. [LICENSE](LICENSE)
+MCPair Python and C++ code and the physics checklist use the **MIT License**; original research data, records, documentation, and figures use **CC BY 4.0**. Archived FLUKA outputs and quoted third-party materials retain their original notices and are excluded from both licenses. [LICENSE](LICENSE)
